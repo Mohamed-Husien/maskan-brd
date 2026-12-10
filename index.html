@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ملف مواصفات المتطلبات (BRD) — منصة مسكن (Maskan)</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -47,14 +48,14 @@
 <body class="min-h-screen antialiased">
 
   <!-- Fixed Screen Watermark -->
-  <div class="fixed inset-0 flex items-center justify-center pointer-events-none select-none z-30">
-    <img src="assets/logo.jpg" alt="Logic Craft Watermark" class="w-[320px] sm:w-[480px] object-contain opacity-[0.055] contrast-125 rounded-2xl">
+  <div class="fixed inset-0 flex items-center justify-center pointer-events-none select-none z-30 overflow-hidden">
+    <img src="assets/watermark.png" alt="LogicCraft Watermark" class="w-[280px] sm:w-[440px] object-contain opacity-[0.045] mix-blend-multiply">
   </div>
 
   <!-- Mobile Top Bar -->
   <div class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-2.5 flex items-center justify-between">
     <div class="flex items-center gap-2.5">
-      <img src="assets/logo.jpg" alt="Logic Craft" class="w-8 h-8 rounded object-cover">
+      <img src="assets/watermark.png" alt="Logic Craft" class="w-8 h-8 rounded object-contain bg-white border border-slate-200">
       <span class="font-bold text-slate-900 text-sm">BRD منصة مسكن (Maskan)</span>
     </div>
     <button onclick="toggleMobileToc()" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-900 text-white">الفهرس ☰</button>
@@ -66,7 +67,7 @@
     <aside id="sidebarToc" class="hidden lg:block w-80 shrink-0">
       <div class="sticky top-5 bg-white border border-slate-200 rounded-xl shadow-sm p-4 max-h-[calc(100vh-2.5rem)] flex flex-col">
         <div class="flex items-center gap-3 pb-3 mb-3 border-b border-slate-200">
-          <img src="assets/logo.jpg" alt="Logic Craft" class="w-11 h-11 rounded-lg object-cover border border-slate-200">
+          <img src="assets/watermark.png" alt="Logic Craft" class="w-11 h-11 rounded-lg object-contain bg-white border border-slate-200 p-0.5">
           <div>
             <div class="text-xs font-bold text-orange-600">LOGIC CRAFT</div>
             <div class="text-sm font-extrabold text-slate-900">فهرس وثيقة مسكن</div>
@@ -94,7 +95,7 @@
       <header class="border-b-2 border-slate-200 pb-8 mb-8">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div class="flex items-center gap-4">
-            <img src="assets/logo.jpg" alt="Logic Craft Logo" class="w-16 h-16 rounded-xl object-cover border border-slate-200 shadow-sm">
+            <img src="assets/watermark.png" alt="Logic Craft Logo" class="w-16 h-16 rounded-xl object-contain bg-white border border-slate-200 p-1 shadow-sm">
             <div>
               <div class="text-xs font-extrabold tracking-wider text-orange-600 uppercase">Logic Craft Software Studio</div>
               <div class="text-sm font-bold text-slate-700">إعداد: م. محمد السيد حسين — استشاري تطوير التطبيقات والحلول السحابية</div>
