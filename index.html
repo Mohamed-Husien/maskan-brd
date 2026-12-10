@@ -37,6 +37,7 @@
     .cmt-btn:hover { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
     .cmt-btn.has-notes { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
     .allow-select, .allow-select * { -webkit-user-select: text !important; -moz-user-select: text !important; user-select: text !important; }
+    .giscus, .giscus-frame { width: 100% !important; min-height: 380px !important; }
     table.brd-table { width: 100%; border-collapse: collapse; margin: 0.9rem 0 1.3rem; font-size: 0.88rem; }
     table.brd-table th { background-color: #0f3460; color: #ffffff; font-weight: 700; padding: 0.6rem 0.75rem; text-align: right; border: 1px solid #cbd5e1; }
     table.brd-table td { padding: 0.55rem 0.75rem; border: 1px solid #cbd5e1; vertical-align: top; line-height: 1.7; }
@@ -1211,11 +1212,15 @@
           <h3 id="giscusDrawerTitle" class="font-extrabold text-slate-900 text-sm truncate"></h3>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <a href="https://github.com/Mohamed-Husien/maskan-brd/discussions" target="_blank" class="px-2.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">كل المناقشات ↗</a>
+          <a id="giscusDirectNewLink" href="https://github.com/Mohamed-Husien/maskan-brd/discussions/new?category=general" target="_blank" class="px-2.5 py-1 text-[11px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg">إضافة على GitHub ↗</a>
+          <a href="https://github.com/Mohamed-Husien/maskan-brd/discussions" target="_blank" class="px-2.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">كل المناقشات</a>
           <button onclick="closeGiscusDrawer()" class="px-2.5 py-1 text-xs font-bold bg-slate-900 text-white rounded-lg">إغلاق ✕</button>
         </div>
       </div>
-      <div id="giscusDrawerMount" class="flex-1 overflow-y-auto pr-1"></div>
+      <div class="mb-2 p-2.5 rounded-lg bg-blue-50 border border-blue-200 text-[11px] text-blue-900 leading-relaxed">
+        <strong>طريقة الكتابة:</strong> اضغط <strong>«تسجيل الدخول باستخدام GitHub»</strong> داخل المربع أدناه لمرة واحدة، وبعدها اكتب ملاحظتك مباشرة — أو استخدم زر <strong>«إضافة على GitHub ↗»</strong> لفتح المناقشة مباشرة.
+      </div>
+      <div id="giscusDrawerMount" class="flex-1 overflow-y-auto pr-1 min-h-[380px]"></div>
     </div>
   </div>
 
@@ -1319,7 +1324,7 @@
     };
 
     function mountGiscus(container, term) {
-      container.innerHTML = '';
+      container.innerHTML = '<div class="text-center text-xs text-slate-500 py-8">جاري تحميل صندوق المناقشة من GitHub...</div>';
       const s = document.createElement('script');
       s.src = 'https://giscus.app/client.js';
       s.setAttribute('data-repo', GISCUS_CONFIG.repo);
@@ -1336,11 +1341,17 @@
       s.setAttribute('data-lang', 'ar');
       s.setAttribute('crossorigin', 'anonymous');
       s.async = true;
+      s.onload = () => {
+        const msg = container.querySelector('.text-center');
+        if (msg) msg.remove();
+      };
       container.appendChild(s);
     }
 
     window.openSectionDiscussion = function(term, title) {
       document.getElementById('giscusDrawerTitle').textContent = title;
+      document.getElementById('giscusDirectNewLink').href =
+        'https://github.com/Mohamed-Husien/maskan-brd/discussions/new?category=general&title=' + encodeURIComponent(title);
       document.getElementById('giscusDrawer').classList.remove('hidden');
       mountGiscus(document.getElementById('giscusDrawerMount'), term);
     };
