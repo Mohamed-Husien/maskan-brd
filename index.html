@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملف مواصفات المتطلبات (BRD) — منصة مسكن (Maskan)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      -webkit-user-select: none !important;
+      -moz-user-select: none !important;
+      -ms-user-select: none !important;
+      user-select: none !important;
+    }
+    html { scroll-behavior: smooth; }
+    body { background-color: #f8fafc; color: #1e293b; }
+    .bidi-isolate { unicode-bidi: isolate; direction: ltr; display: inline-block; }
+    .doc-list { list-style: disc; padding-right: 1.4rem; margin-top: 0.35rem; margin-bottom: 0.5rem; }
+    .doc-list ul { list-style: circle; padding-right: 1.4rem; margin-top: 0.2rem; margin-bottom: 0.25rem; }
+    .doc-list ul ul { list-style: square; padding-right: 1.4rem; }
+    .doc-list li { margin-bottom: 0.3rem; line-height: 1.85; font-size: 0.95rem; color: #334155; }
+    .toc-link { display: block; padding: 0.32rem 0.6rem; border-radius: 0.375rem; font-size: 0.82rem; color: #475569; transition: all 0.15s; border-right: 2px solid transparent; }
+    .toc-link:hover { background-color: #f1f5f9; color: #0f3460; }
+    .toc-link.active { background-color: #eff6ff; color: #1d4ed8; font-weight: 700; border-right-color: #1d4ed8; }
+    .toc-l1 { font-weight: 700; color: #0f172a; margin-top: 0.45rem; font-size: 0.86rem; }
+    .toc-l2 { padding-right: 1.15rem; font-weight: 600; }
+    .toc-l3 { padding-right: 1.85rem; font-size: 0.78rem; color: #64748b; }
+    .sec-h1 { font-size: 1.45rem; font-weight: 800; color: #0f3460; border-bottom: 2px solid #0f3460; padding-bottom: 0.45rem; margin-top: 2.2rem; margin-bottom: 1rem; scroll-margin-top: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .sec-h2 { font-size: 1.18rem; font-weight: 700; color: #1d4ed8; margin-top: 1.6rem; margin-bottom: 0.65rem; scroll-margin-top: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .sec-h3 { font-size: 1.03rem; font-weight: 700; color: #334155; margin-top: 1.15rem; margin-bottom: 0.4rem; scroll-margin-top: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .cmt-btn { font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 9999px; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
+    .cmt-btn:hover { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
+    .cmt-btn.has-notes { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .allow-select, .allow-select * { -webkit-user-select: text !important; -moz-user-select: text !important; user-select: text !important; }
+    table.brd-table { width: 100%; border-collapse: collapse; margin: 0.9rem 0 1.3rem; font-size: 0.88rem; }
+    table.brd-table th { background-color: #0f3460; color: #ffffff; font-weight: 700; padding: 0.6rem 0.75rem; text-align: right; border: 1px solid #cbd5e1; }
+    table.brd-table td { padding: 0.55rem 0.75rem; border: 1px solid #cbd5e1; vertical-align: top; line-height: 1.7; }
+    table.brd-table tr:nth-child(even) td { background-color: #f8fafc; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Fixed Screen Watermark -->
+  <div class="fixed inset-0 flex items-center justify-center pointer-events-none select-none z-30">
+    <img src="assets/logo.jpg" alt="Logic Craft Watermark" class="w-[320px] sm:w-[480px] object-contain opacity-[0.055] contrast-125 rounded-2xl">
+  </div>
+
+  <!-- Mobile Top Bar -->
+  <div class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-2.5 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <img src="assets/logo.jpg" alt="Logic Craft" class="w-8 h-8 rounded object-cover">
+      <span class="font-bold text-slate-900 text-sm">BRD منصة مسكن (Maskan)</span>
+    </div>
+    <button onclick="toggleMobileToc()" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-900 text-white">الفهرس ☰</button>
+  </div>
+
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-6 flex gap-6 relative z-10">
+
+    <!-- Right Sticky Sidebar TOC (Book Navigation) -->
+    <aside id="sidebarToc" class="hidden lg:block w-80 shrink-0">
+      <div class="sticky top-5 bg-white border border-slate-200 rounded-xl shadow-sm p-4 max-h-[calc(100vh-2.5rem)] flex flex-col">
+        <div class="flex items-center gap-3 pb-3 mb-3 border-b border-slate-200">
+          <img src="assets/logo.jpg" alt="Logic Craft" class="w-11 h-11 rounded-lg object-cover border border-slate-200">
+          <div>
+            <div class="text-xs font-bold text-orange-600">LOGIC CRAFT</div>
+            <div class="text-sm font-extrabold text-slate-900">فهرس وثيقة مسكن</div>
+            <div class="text-[11px] text-slate-500">BRD V1.0 — Full Scope</div>
+          </div>
+        </div>
+        <input id="tocSearch" type="text" placeholder="ابحث في الفهرس..." oninput="filterToc(this.value)"
+               class="w-full mb-3 px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 focus:outline-none focus:border-blue-500" style="user-select: text !important; -webkit-user-select: text !important;">
+        <nav id="tocList" class="overflow-y-auto flex-1 pl-1 space-y-0.5">
+          <!-- Populated automatically from headings -->
+        </nav>
+        <div class="pt-3 mt-3 border-t border-slate-200 text-center">
+          <a href="https://wa.me/201275566392?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85.%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%88%D8%AB%D9%8A%D9%82%D8%A9%20BRD%20%D9%85%D9%86%D8%B5%D8%A9%20%D9%85%D8%B3%D9%83%D9%86" target="_blank"
+             class="block w-full py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+            تواصل واتساب: <bdi dir="ltr" class="bidi-isolate">+20 127 556 6392</bdi>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main White Paper Sheet -->
+    <main class="flex-1 min-w-0 bg-white border border-slate-200 rounded-xl shadow-sm p-6 sm:p-10 lg:p-12">
+
+      <!-- Document Header / Cover Block -->
+      <header class="border-b-2 border-slate-200 pb-8 mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div class="flex items-center gap-4">
+            <img src="assets/logo.jpg" alt="Logic Craft Logo" class="w-16 h-16 rounded-xl object-cover border border-slate-200 shadow-sm">
+            <div>
+              <div class="text-xs font-extrabold tracking-wider text-orange-600 uppercase">Logic Craft Software Studio</div>
+              <div class="text-sm font-bold text-slate-700">إعداد: م. محمد السيد حسين — استشاري تطوير التطبيقات والحلول السحابية</div>
+              <div class="text-xs text-slate-500 mt-0.5">
+                واتساب: <bdi dir="ltr" class="bidi-isolate font-bold text-slate-700">+20 127 556 6392</bdi>
+                &nbsp;•&nbsp;
+                البريد: <bdi dir="ltr" class="bidi-isolate font-bold text-slate-700">mohamedelsayedhussien@gmail.com</bdi>
+              </div>
+            </div>
+          </div>
+          <div class="inline-flex flex-col sm:items-end text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2">
+            <span class="font-bold text-slate-800">الإصدار: V1.0 (Full Version)</span>
+            <span>التاريخ: ديسمبر 2026</span>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-l from-slate-900 to-blue-950 text-white rounded-xl p-6 sm:p-8">
+          <div class="text-xs font-bold text-orange-400 mb-2">BUSINESS REQUIREMENTS DOCUMENT (BRD)</div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold mb-2">ملف مواصفات المتطلبات — مشروع / منصة مسكن (Maskan)</h1>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            الوثيقة الهندسية والوظيفية الكاملة لمنصة الوساطة العقارية وإدارة الإيجارات والوحدات: تطبيق الموبايل (<bdi dir="ltr" class="bidi-isolate">iOS &amp; Android</bdi>)، روابط المجموعات التفاعلية (<bdi dir="ltr" class="bidi-isolate">Collection Deep Linking</bdi>)، ولوحة تحكم الإدارة (<bdi dir="ltr" class="bidi-isolate">Admin Control Panel</bdi>).
+          </p>
+        </div>
+      </header>
+
+      <!-- 1. Revision History -->
+      <h2 id="sec-1" class="sec-h1" data-toc="1">1. المراجعات التاريخية (Revision History)</h2>
+      <table class="brd-table">
+        <thead>
+          <tr><th>التاريخ</th><th>رقم الإصدار</th><th>التعليق على الإصدار</th><th>مراجع / معدل الوثيقة</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><bdi dir="ltr" class="bidi-isolate">2026-12-11</bdi></td>
+            <td>1.0</td>
+            <td>إصدار ملف مواصفات المتطلبات الكامل لمنصة مسكن بناءً على التصميم (<bdi dir="ltr" class="bidi-isolate">61</bdi> شاشة) + باقات الاشتراكات المحدثة + صلاحيات فريق الشركة (<bdi dir="ltr" class="bidi-isolate">Owner / Co-Owner / Employee</bdi>) + آليات منع التحايل + ملحق تدفق الشاشات.</td>
+            <td>م. محمد السيد حسين — Logic Craft</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 2. Introduction -->
+      <h2 id="sec-2" class="sec-h1" data-toc="1">2. مقدمة (Introduction)</h2>
+      <ul class="doc-list">
+        <li>تقدم وثيقة مواصفات المتطلبات شرحاً تفصيلياً لنطاق العمل ونظرة عامة على كافة الوظائف المتضمنة في منصة <strong>مسكن (Maskan)</strong>، مع التركيز على القواعد التشغيلية وصلاحيات كل طرف من أطراف المنظومة.</li>
+      </ul>
+
+      <h3 id="sec-2-1" class="sec-h2" data-toc="2">2.1 الغرض من الوثيقة (Document Purpose)</h3>
+      <ul class="doc-list">
+        <li>تلخيص كافة المتطلبات الأساسية (Functional) وغير الأساسية (Non-Functional) لمنصة <strong>مسكن</strong>.</li>
+        <li>توثيق سلوك كل شاشة وكل حقل وزر ورسالة تنبيه لتسهيل الفهم الموحد بين فريق التطوير (Flutter &amp; Backend) وفريق التصميم والاختبار.</li>
+        <li>توفير مرجع تعاقدي وهندسي يضمن إخراج النظام بالجودة والمتطلبات المتفق عليها دون غموض.</li>
+      </ul>
+
+      <h3 id="sec-2-2" class="sec-h2" data-toc="2">2.2 الهدف (Project Objective)</h3>
+      <ul class="doc-list">
+        <li>بناء منصة عقارية إلكترونية متكاملة تربط بين الباحثين عن عقار (المستأجرين) ومقدمي الوحدات (ملاك العقارات والشركات العقارية) والوسطاء المستقلين (البروكرز).</li>
+        <li>تمكين الشركات العقارية من إدارة محافظ وحداتها وفريق عملها (مشرفين وموظفين) بصلاحيات دقيقة تحمي أصول الشركة.</li>
+        <li>تزويد البروكر المستقل بأدوات تسويق احترافية (هوية تجارية مستعارة، إنشاء بروشور PDF بأسعار عرض مخصصة، ومشاركة روابط مجموعات العقارات عبر Deep Linking).</li>
+        <li>تطبيق نظام اشتراكات وباقات وإعلانات مميزة مرن مع آليات حماية تمنع التهرب من الاشتراكات.</li>
+      </ul>
+
+      <h3 id="sec-2-3" class="sec-h2" data-toc="2">2.3 نطاق العمل (Scope)</h3>
+      <ul class="doc-list">
+        <li>تتكون المنصة من 3 مكونات مترابطة:
+          <ul>
+            <li><strong>تطبيق الموبايل (iOS &amp; Android):</strong> تطبيق موحد يخدم 5 واجهات حسب نوع الحساب (المستأجر، مالك العقار، البروكر المستقل، الشركة العقارية، وموظف/مشرف الشركة).</li>
+            <li><strong>روابط الويب التفاعلية (Collection Deep Linking):</strong> صفحات ويب سريعة لعرض مجموعات العقارات التي يشاركها البروكر بهويته التجارية ورقم تواصله، مع دعم الفتح المباشر في التطبيق.</li>
+            <li><strong>لوحة تحكم الإدارة (Admin Control Panel):</strong> لوحة ويب لإدارة المستخدمين، مراجعة وثائق التوثيق (KYC)، العقارات، الباقات، الاشتراكات، وبلاغات الاحتيال.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3 id="sec-2-4" class="sec-h2" data-toc="2">2.4 المستهدفون من الوثيقة (Document Target Users)</h3>
+      <ul class="doc-list">
+        <li>صاحب المشروع والإدارة التنفيذية، مطورو تطبيق الموبايل (Flutter)، مطورو الخادم (PHP Laravel)، مصممو واجهات المستخدم (UI/UX)، ومهندسو الجودة (QA).</li>
+      </ul>
+
+      <h3 id="sec-2-5" class="sec-h2" data-toc="2">2.5 المصطلحات والاختصارات والمستخدمين</h3>
+      <table class="brd-table">
+        <thead><tr><th>المصطلح / الدور</th><th>الوصف داخل المنصة</th></tr></thead>
+        <tbody>
+          <tr><td><strong>المستأجر (Tenant)</strong></td><td>مستخدم مجاني يبحث عن عقار للإيجار ويتواصل مع المعلن ضمن حدود يومية لحماية المنصة.</td></tr>
+          <tr><td><strong>مالك العقار (Owner)</strong></td><td>فرد يمتلك وحدات عقارية ويسجل بالهوية الوطنية/جواز السفر ويشترك في باقة لإدارتها.</td></tr>
+          <tr><td><strong>البروكر المستقل (Broker)</strong></td><td>وسيط عقاري حر موثق بالهوية، يسوق وحدات الملاك والشركات بعمولة، ويمكنه إضافة وحدات خاصة به في الباقات الأعلى.</td></tr>
+          <tr><td><strong>مالك الشركة (Company Owner)</strong></td><td>الحساب الرئيسي للشركة العقارية ويمتلك كافة الصلاحيات الإدارية والسيادية.</td></tr>
+          <tr><td><strong>مشرف الشركة (Co-Owner / Manager)</strong></td><td>حساب إداري داخل الشركة (بحد أقصى 3 أشخاص) يمتلك كل صلاحيات الأونر عدا حذف الحساب الرئيسي أو إلغاء الاشتراك.</td></tr>
+          <tr><td><strong>موظف الشركة (Employee)</strong></td><td>عضو فريق يضيف عقارات ويعدل عقاراته ويشاركها برقم الواتساب الخاص به فقط.</td></tr>
+          <tr><td><strong>الإعلان المميز (Featured)</strong></td><td>تمييز وحدة من إجمالي رصيد الوحدات المسموح بالباقة (وليس رصيداً إضافياً) لمنحها أولوية في البحث.</td></tr>
+        </tbody>
+      </table>
+
+      <!-- 3. Non-Functional Requirements -->
+      <h2 id="sec-3" class="sec-h1" data-toc="1">3. المتطلبات غير الأساسية (Non-Functional Requirements)</h2>
+      <h3 id="sec-3-1" class="sec-h2" data-toc="2">3.1 لغات وأدوات التطوير (Development Tools)</h3>
+      <ul class="doc-list">
+        <li><strong>تطبيق الموبايل:</strong> <bdi dir="ltr" class="bidi-isolate">Flutter (Dart)</bdi> لإخراج نسختي iOS و Android من قاعدة كود موحدة.</li>
+        <li><strong>الخادم الخلفي ولوحة التحكم:</strong> <bdi dir="ltr" class="bidi-isolate">PHP Laravel</bdi> مع RESTful APIs مؤمّنة بـ Token Authentication.</li>
+        <li><strong>قاعدة البيانات:</strong> <bdi dir="ltr" class="bidi-isolate">MySQL / PostgreSQL</bdi> مع فهرسة سريعة لعمليات البحث والفلاتر الجغرافية.</li>
+        <li><strong>استضافة روابط Deep Link:</strong> واجهة ويب خفيفة تدعم <bdi dir="ltr" class="bidi-isolate">assetlinks.json</bdi> و <bdi dir="ltr" class="bidi-isolate">apple-app-site-association</bdi>.</li>
+      </ul>
+
+      <h3 id="sec-3-2" class="sec-h2" data-toc="2">3.2 بيئة العمل (Supported Platforms)</h3>
+      <ul class="doc-list">
+        <li>تطبيق الموبايل يعمل على نظامي <bdi dir="ltr" class="bidi-isolate">Android (8.0+)</bdi> و <bdi dir="ltr" class="bidi-isolate">iOS (13.0+)</bdi>.</li>
+        <li>لوحة تحكم الإدارة وروابط المجموعات تعمل على المتصفحات الحديثة (<bdi dir="ltr" class="bidi-isolate">Chrome, Safari, Edge</bdi>).</li>
+      </ul>
+
+      <h3 id="sec-3-3" class="sec-h2" data-toc="2">3.3 قيود التنفيذ والافتراضات</h3>
+      <ul class="doc-list">
+        <li><strong>اللغات:</strong> العربية (RTL) هي اللغة الأساسية، مع بنية جاهزة لإضافة اللغة الإنجليزية من الإعدادات.</li>
+        <li><strong>الاعتمادات الخارجية:</strong> بوابات الدفع الإلكتروني (بطاقات بنكية، محافظ إلكترونية/إنستاباي، فوري)، خدمة رسائل <bdi dir="ltr" class="bidi-isolate">SMS OTP</bdi>، خرائط <bdi dir="ltr" class="bidi-isolate">Google Maps</bdi>، وتكامل <bdi dir="ltr" class="bidi-isolate">WhatsApp (wa.me)</bdi>.</li>
+        <li><strong>الأمان والخصوصية:</strong> تشفير وثائق الهوية والسجلات التجارية والبطاقات الضريبية وعدم إتاحتها للعرض العام إطلاقاً؛ وإخفاء الاسم القانوني للبروكر عند تفعيل الهوية المستعارة.</li>
+      </ul>
+
+      <!-- 4. Functional Requirements -->
+      <h2 id="sec-4" class="sec-h1" data-toc="1">4. المتطلبات الأساسية بالمنصة (Functional Requirements)</h2>
+
+      <!-- 4.1 Onboarding & Auth -->
+      <h3 id="sec-4-1" class="sec-h2" data-toc="2">4.1 أولاً: التطبيق — الشاشات الافتتاحية والدخول والتسجيل</h3>
+
+      <h4 id="sec-4-1-1" class="sec-h3" data-toc="3">4.1.1 الشاشة الافتتاحية (Splash Screen)</h4>
+      <ul class="doc-list">
+        <li>تظهر عند فتح التطبيق وتعرض شعار منصة <strong>مسكن</strong>.</li>
+        <li>يتحقق النظام من حالة الجلسة:
+          <ul>
+            <li>إذا كان المستخدم مسجل دخول مسبقاً: يتم توجيهه مباشرة للشاشة الرئيسية الخاصة بدوره (مستأجر / مالك / بروكر / شركة / موظف).</li>
+            <li>إذا لم يكن مسجل دخول: ينتقل إلى شاشات التعريف (Onboarding) في التشغيل الأول، أو لشاشة اختيار المسار.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h4 id="sec-4-1-2" class="sec-h3" data-toc="3">4.1.2 الشاشات التعريفية (Onboarding — 3 شاشات)</h4>
+      <ul class="doc-list">
+        <li><strong>الشاشة 1:</strong> «اعثر على عقارك المثالي للإيجار» (تنوع الوحدات وسهولة الاختيار) مع أزرار <strong>التالي</strong> و<strong>تخطي</strong>.</li>
+        <li><strong>الشاشة 2:</strong> «فرصة عقارية بلا حدود» (منصة موحدة للباحثين والعاملين بالمجال العقاري) مع أزرار <strong>التالي</strong> و<strong>تخطي</strong>.</li>
+        <li><strong>الشاشة 3:</strong> «كل ما تحتاجه من تفاصيل» (صور العقارات ومواصفاتها وأسعارها ومواقعها) مع زر <strong>ابدأ الآن</strong> الذي ينقل لشاشة اختيار المسار.</li>
+      </ul>
+
+      <h4 id="sec-4-1-3" class="sec-h3" data-toc="3">4.1.3 شاشة أهلاً بك في عالمك العقاري (اختيار المسار)</h4>
+      <ul class="doc-list">
+        <li><strong>بطاقة «انضم كشريك»:</strong> تستهدف الملاك والوسطاء والشركات، وتعرض مميزات (إدارة موظفينك، عملاء مؤكدين، تحكم ذكي) + زر <strong>انضم إلينا وابدأ الآن</strong> ← ينقل إلى شاشة اختيار نوع الشريك.</li>
+        <li><strong>بطاقة «تبحث عن عقار»:</strong> تستهدف المستأجرين، وتعرض مميزات (بدون عمولة خفية، عقارات بلا حدود، إيجار شهري وسنوي) + زر <strong>استكشف العقارات الآن</strong> ← ينقل إلى تسجيل/رئيسية المستأجر.</li>
+      </ul>
+
+      <h4 id="sec-4-1-4" class="sec-h3" data-toc="3">4.1.4 شاشة كيف تريد الانضمام إلينا؟ (اختيار نوع الشريك)</h4>
+      <ul class="doc-list">
+        <li>تعرض 3 خيارات بنظام الاختيار الفردي (Radio Card) مع زر <strong>متابعة</strong>:
+          <ul>
+            <li><strong>مالك عقاري:</strong> يمتلك عقاراً أو مجموعة عقارات ويرغب بعرضها للإيجار.</li>
+            <li><strong>بروكر مستقل:</strong> يعمل كوسيط عقاري حر ويستعرض عقارات الشركات والملاك.</li>
+            <li><strong>شركة عقارية:</strong> تدير محفظة عقاراتها بالكامل وصلاحيات الموظفين في لوحة تحكم واحدة.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h4 id="sec-4-1-5" class="sec-h3" data-toc="3">4.1.5 شاشة تسجيل الدخول ونسيت كلمة المرور [ناقص من التصميم]</h4>
+      <ul class="doc-list">
+        <li><strong>تسجيل الدخول:</strong> حقل رقم الهاتف (مع كود الدولة <bdi dir="ltr" class="bidi-isolate">+20</bdi>) + كلمة المرور (أو دخول سريع بـ OTP) + زر تسجيل الدخول + رابط «نسيت كلمة المرور» + رابط «إنشاء حساب جديد».</li>
+        <li><strong>نسيت كلمة المرور:</strong> إدخال رقم الهاتف ← إرسال كود تحقق OTP ← شاشة تعيين كلمة مرور جديدة وتأكيدها ← العودة لتسجيل الدخول.</li>
+        <li><em>ملاحظة: هذه الشاشات غير موجودة في ملف التصميم الحالي ويلزم إضافتها.</em></li>
+      </ul>
+
+      <h4 id="sec-4-1-6" class="sec-h3" data-toc="3">4.1.6 شاشة كود التفعيل (OTP Verification)</h4>
+      <ul class="doc-list">
+        <li>تعرض الرقم المرسل إليه الكود مع رابط <strong>تعديل</strong> لتصحيح الرقم.</li>
+        <li>حقول إدخال رمز التحقق (يدعم اللصق التلقائي من الرسائل).</li>
+        <li>عداد تنازلي (<bdi dir="ltr" class="bidi-isolate">00:30</bdi> ثانية) قبل تفعيل زر <strong>إعادة إرسال</strong>.</li>
+        <li>عند إدخال الكود الصحيح: يتم تفعيل الحساب والانتقال للشاشة الرئيسية المناسبة للدور.</li>
+        <li>عند إدخال كود خاطئ: تظهر رسالة خطأ «كود التفعيل غير صحيح».</li>
+      </ul>
+
+      <!-- 4.2 Tenant -->
+      <h3 id="sec-4-2" class="sec-h2" data-toc="2">4.2 التطبيق — واجهة المستأجر / الباحث عن عقار (Tenant)</h3>
+
+      <h4 id="sec-4-2-1" class="sec-h3" data-toc="3">4.2.1 تسجيل حساب مستأجر جديد</h4>
+      <ul class="doc-list">
+        <li><strong>الاسم بالكامل:</strong> حقل نصي — إلزامي.</li>
+        <li><strong>رقم الهاتف:</strong> رقم جوال (<bdi dir="ltr" class="bidi-isolate">+20</bdi>) — إلزامي، يتم إرسال رمز تأكيد OTP عبر SMS.</li>
+        <li><strong>التسجيل السريع:</strong> أزرار المتابعة باستخدام <bdi dir="ltr" class="bidi-isolate">Google</bdi> أو <bdi dir="ltr" class="bidi-isolate">Apple</bdi>.</li>
+        <li><strong>الموافقة القانونية:</strong> رابطا سياسة الخصوصية وشروط الاستخدام + زر <strong>إنشاء حساب</strong> ورابط <strong>لديك حساب بالفعل؟ تسجيل الدخول</strong>.</li>
+      </ul>
+
+      <h4 id="sec-4-2-2" class="sec-h3" data-toc="3">4.2.2 الشاشة الرئيسية للمستأجر</h4>
+      <ul class="doc-list">
+        <li><strong>الشريط العلوي:</strong> ترحيب بالمستخدم + شريط بحث فوري («ابحث عن منطقة، كمبوند، أو نوع العقار...»).</li>
+        <li><strong>شريط التصنيفات (6 تصنيفات):</strong> الكل، شقق، فيلات، استوديو، تجاري، فندقي — مع زر عرض الكل.</li>
+        <li><strong>قسم عقارات مميزة (Featured):</strong> يعرض الوحدات المميزة بشارة «مميز»، السعر الشهري، المنطقة، والمساحة/الغرف/الحمامات.</li>
+        <li><strong>قسم استكشف حسب المنطقة:</strong> بطاقات لأكثر المناطق طلباً مع عداد الوحدات المتاحة بكل منطقة (مثل القاهرة الجديدة 1,420، الشيخ زايد 980، أكتوبر 750، العاصمة الإدارية 510).</li>
+        <li><strong>قسم أحدث العقارات:</strong> وحدات سكنية أضيفت اليوم مع شارات المميزات (حديقة، مفروش، روف خاص).</li>
+        <li><strong>شريط التنقل السفلي (Nav Bar):</strong> الرئيسية | البحث | المفضلة | حسابي.</li>
+      </ul>
+
+      <h4 id="sec-4-2-3" class="sec-h3" data-toc="3">4.2.3 البحث العام والإكمال التلقائي</h4>
+      <ul class="doc-list">
+        <li>عند الكتابة في شريط البحث تظهر اقتراحات فورية مع عدد الوحدات المتاحة (مثل: «أكثر من 320 وحدة متاحة الآن»، «شقق للإيجار في التجمع الخامس»، «فيلات»، «دوبلكس»).</li>
+        <li>يعرض سجل «عمليات البحث الأخيرة» مع زر <strong>مسح الكل</strong>.</li>
+      </ul>
+
+      <h4 id="sec-4-2-4" class="sec-h3" data-toc="3">4.2.4 شاشة الفلترة المتقدمة</h4>
+      <ul class="doc-list">
+        <li>تظهر مع عداد «فلاتر نشطة حالياً» وزر <strong>إعادة تعيين</strong>، وتضم:
+          <ul>
+            <li><strong>الموقع الجغرافي:</strong> الدولة، المحافظة، المدينة، وإضافة أحياء بنظام الاختيار المتعدد (Multi-select).</li>
+            <li><strong>نوع العقار:</strong> شقة، فيلا، استوديو، شاليه، بنتهاوس، دوبلكس، مكتب إداري، محل تجاري، عقار فندقي.</li>
+            <li><strong>السعر والعملة والمدة:</strong> نطاق السعر (أقل/أعلى)، العملة (<bdi dir="ltr" class="bidi-isolate">EGP / USD</bdi>)، ومدة الإيجار (سنوي، شهري، أسبوعي، يومي).</li>
+            <li><strong>التفاصيل الداخلية:</strong> عدد غرف النوم (الكل، +1..+4)، دورات المياه، المساحة الإجمالية (م²)، وحالة التأثيث (غير مفروش، نصف مفروش، مفروش).</li>
+            <li><strong>المرافق والخدمات:</strong> جراج خاص، مصعد، تكييف، حمام سباحة، أمن وحراسة، مطبخ مجهز، إنترنت سريع، حديقة خاصة، قريب من المواصلات، يسمح بالحيوانات الأليفة.</li>
+            <li><strong>حالة التوافر:</strong> جميع العقارات، متاح الآن، متاح قريباً.</li>
+            <li><strong>زر التنفيذ:</strong> «عرض (N) عقار» بناءً على النتائج المطابقة.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h4 id="sec-4-2-5" class="sec-h3" data-toc="3">4.2.5 نتائج البحث وحالة عدم وجود نتائج</h4>
+      <ul class="doc-list">
+        <li><strong>نتائج البحث:</strong> تعرض شرائح الفلاتر المطبقة في الأعلى وبطاقات العقارات المطابقة مع زر <strong>التفاصيل</strong>.</li>
+        <li><strong>عدم وجود نتائج:</strong> عند عدم تطابق أي عقار، تظهر رسالة «لا يوجد عقارات مطابقة لبحثك» مع أزرار <strong>تعديل الفلاتر</strong> و<strong>مسح كل الفلاتر</strong>.</li>
+      </ul>
+
+      <h4 id="sec-4-2-6" class="sec-h3" data-toc="3">4.2.6 تفاصيل العقار للمستأجر والمفضلة وحسابي [ناقص من التصميم]</h4>
+      <ul class="doc-list">
+        <li><strong>تفاصيل العقار (مستأجر):</strong> نفس بيانات العقار والمواصفات والصور والخريطة ولكن <strong>بدون إظهار عمولة البروكر</strong>، مع زر تواصل بالواتساب والاتصال بالمعلن.</li>
+        <li><strong>المفضلة وحسابي:</strong> شاشة لحفظ العقارات المفضلة وشاشة لإدارة حساب المستأجر وتغيير البيانات وتسجيل الخروج. (يلزم استكمالها في التصميم).</li>
+      </ul>
+
+      <h4 id="sec-4-2-7" class="sec-h3" data-toc="3">4.2.7 ضوابط مكافحة احتيال البروكر على حساب المستأجر</h4>
+      <div class="my-3 p-4 rounded-xl bg-amber-50 border-r-4 border-amber-500 text-sm leading-relaxed text-amber-950">
+        <div class="font-extrabold mb-1.5">آلية حماية اشتراكات البروكر من التحايل:</div>
+        <ul class="doc-list">
+          <li><strong>حد التواصل اليومي:</strong> تحديد عدد أقصى من المحادثات/الاستفسارات اليومية لحساب المستأجر المجاني لمنع استخدامه في سمسرة عشرات الوحدات.</li>
+          <li><strong>قالب رسالة الواتساب المُرمّزة:</strong> عند ضغط المستأجر على التواصل، يفتح الواتساب برسالة جاهزة تحتوي تلقائياً على: <em>(نوع الحساب: مستأجر | كود المستخدم | كود العقار)</em>؛ بينما في حساب البروكر تحتوي الرسالة على: <em>(نوع الحساب: بروكر معتمد | كود البروكر | كود العقار)</em>.</li>
+          <li><strong>الإبلاغ والحظر الفوري:</strong> إذا تواصل شخص برسالة «مستأجر» وطلب من الشركة العمل كبروكر، تبلغ الشركة إدارة مسكن بالكود ليتم حظره فوراً من لوحة التحكم.</li>
+        </ul>
+      </div>
+
+      <!-- 4.3 Owner -->
+      <h3 id="sec-4-3" class="sec-h2" data-toc="2">4.3 التطبيق — واجهة مالك العقار (Property Owner)</h3>
+
+      <h4 id="sec-4-3-1" class="sec-h3" data-toc="3">4.3.1 تسجيل مالك عقار وتوثيق الهوية (KYC)</h4>
+      <ul class="doc-list">
+        <li><strong>بيانات المالك:</strong> اسم المالك بالكامل (إلزامي)، رقم موبايل الاتصال المباشر (إلزامي <bdi dir="ltr" class="bidi-isolate">+20</bdi>)، رقم واتساب المعتمد (مع خيار «نفس رقم الاتصال»)، البريد الإلكتروني (اختياري).</li>
+        <li><strong>إثبات الهوية:</strong> اختيار نوع الوثيقة (بطاقة الرقم القومي أو جواز السفر) ورفع صورتي الوجه الأمامي والوجه الخلفي مع إشعار تشفير البيانات.</li>
+        <li><strong>الاعتماد:</strong> الموافقة على شروط الخدمة وسياسة الخصوصية + زر <strong>إنشاء حساب المالك</strong>.</li>
+      </ul>
+
+      <h4 id="sec-4-3-2" class="sec-h3" data-toc="3">4.3.2 لوحة تحكم المالك وعقاراتي</h4>
+      <ul class="doc-list">
+        <li><strong>الرئيسية:</strong> ترحيب باسم المالك + بطاقة «اشتراكك الحالي» (الباقة، الحالة نشط، الأيام المتبقية، أزرار <strong>عرض الباقات</strong> و<strong>إدارة الاشتراك</strong>) + ملخص عقاراتك (إجمالي، متاحة للإيجار، مؤجرة) + زر <strong>إضافة عقار جديد</strong> + قائمة أحدث العقارات وزر <strong>إدارة العقار</strong>.</li>
+        <li><strong>عقاراتي:</strong> إذا لم يضف عقارات بعد تظهر شاشة الحالة الفارغة («لسه ما أضفتش أي عقار»)؛ وعند وجود عقارات تظهر القائمة بالأسعار (سنوي/شهري/يومي) وزر <strong>تعديل العقار والأسعار</strong>.</li>
+        <li><strong>شريط التنقل السفلي:</strong> الرئيسية | عقاراتي | اشتراكاتي | حسابي.</li>
+      </ul>
+
+      <h4 id="sec-4-3-3" class="sec-h3" data-toc="3">4.3.3 باقات اشتراك الملاك (محدثة)</h4>
+      <table class="brd-table">
+        <thead><tr><th>الباقة</th><th>الاشتراك الشهري</th><th>الاشتراك السنوي (خصم 16.67%)</th><th>إجمالي الوحدات</th><th>إعلانات عادية</th><th>إعلانات مميزة</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Standard</strong></td><td>1,000 ج.م</td><td>10,000 ج.م</td><td>2</td><td>1</td><td>1</td></tr>
+          <tr><td><strong>Plus (الأفضل قيمة)</strong></td><td>2,000 ج.م</td><td>20,000 ج.م</td><td>15</td><td>12</td><td>3</td></tr>
+          <tr><td><strong>Premium</strong></td><td>4,000 ج.م</td><td>40,000 ج.م</td><td>40</td><td>32</td><td>8</td></tr>
+        </tbody>
+      </table>
+
+      <h4 id="sec-4-3-4" class="sec-h3" data-toc="3">4.3.4 الإعلانات المميزة وإدارة الوحدات المميزة</h4>
+      <ul class="doc-list">
+        <li><strong>القاعدة الأساسية:</strong> الإعلانات المميزة جزء من إجمالي الوحدات المسموح بها في الباقة وليست وحدات إضافية.</li>
+        <li><strong>شاشة الإعلانات المميزة:</strong> تعرض عداد الاستخدام (مستخدمة vs متبقية من الإجمالي)، ومميزات التمييز (أولوية البحث، شارة Featured، وصول أعلى)، وزر <strong>شراء إعلانات مميزة إضافية</strong> (Add-on).</li>
+        <li><strong>شاشة إدارة الوحدات المميزة:</strong> تبويبات (كل الوحدات / المميزة / العادية)، بحث وفلترة، واختيار الوحدات بـ Checkbox ضمن الحد المتاح ثم حفظ عبر زر <strong>تحديث الوحدات المميزة</strong>.</li>
+      </ul>
+
+      <h4 id="sec-4-3-5" class="sec-h3" data-toc="3">4.3.5 الملف الشخصي للمالك والملف العام</h4>
+      <ul class="doc-list">
+        <li><strong>حسابي:</strong> تعديل البيانات، العضوية النشطة، التجديد الآلي، تغيير كلمة المرور، الإشعارات، الخصوصية والأمان، الشروط والسياسة، الدعم الفني، وتسجيل الخروج.</li>
+        <li><strong>ملف المالك العام:</strong> يعرض شارة «حساب موثق»، بيانات التواصل (اتصال/واتساب/بريد/عنوان)، وقائمة عقارات المالك.</li>
+      </ul>
+
+      <!-- 4.4 Broker -->
+      <h3 id="sec-4-4" class="sec-h2" data-toc="2">4.4 التطبيق — واجهة البروكر المستقل (Independent Broker)</h3>
+
+      <h4 id="sec-4-4-1" class="sec-h3" data-toc="3">4.4.1 تسجيل بروكر مستقل وتفعيل الهوية العامة المستعارة</h4>
+      <ul class="doc-list">
+        <li><strong>البيانات الشخصية وKYC:</strong> اسم البروكر، هاتف الاتصال، رقم الواتساب، البريد الإلكتروني، ووثائق الهوية (بطاقة/جواز سفر وجهين).</li>
+        <li><strong>هويتك التي ستظهر للعملاء:</strong>
+          <ul>
+            <li>خيار 1: استخدام الاسم والصورة الحقيقيين.</li>
+            <li>خيار 2 (موصى به): استخدام اسم مستعار أو علامة تجارية (مثل <bdi dir="ltr" class="bidi-isolate">A.M Properties</bdi>) + رفع شعار (Logo) خاص.</li>
+          </ul>
+        </li>
+        <li><strong>معاينة مباشرة:</strong> تعرض بطاقة المعاينة كيف ستظهر بيانات البروكر وعروضه للمستأجرين مع تأكيد أن الاسم القانوني الحقيقي مخفي ومحمي بالكامل.</li>
+      </ul>
+
+      <h4 id="sec-4-4-2" class="sec-h3" data-toc="3">4.4.2 الشاشة الرئيسية والمحفوظات</h4>
+      <ul class="doc-list">
+        <li><strong>أدوات التسويق السريع:</strong> أزرار مباشرة لـ <strong>تجهيز PDF</strong> (بهويتك ورقمك) و<strong>مشاركة رابط المحفوظات</strong> (كتالوج موحد).</li>
+        <li><strong>قائمة العقارات المتاحة للتسويق:</strong> تعرض الوحدات المتاحة من الملاك والشركات مع نسبة العمولة المحددة من المالك/الشركة (مثلاً 15% أو 12%)، وإمكانية تحديد عدة عقارات عبر الشريط العائم السفلي.</li>
+        <li><strong>شاشة المحفوظات:</strong> تحفظ العقارات التي اختارها البروكر لتجهيز العروض بسرعة.</li>
+        <li><strong>شريط التنقل السفلي:</strong> الرئيسية | المحفوظات | اشتراكاتي | حسابي.</li>
+      </ul>
+
+      <h4 id="sec-4-4-3" class="sec-h3" data-toc="3">4.4.3 أداة تجهيز بروشور PDF الاحترافي</h4>
+      <ul class="doc-list">
+        <li>عرض قائمة العقارات المختارة للـ PDF مع بطاقة «هوية العرض في PDF» (الشعار + الاسم التجاري + رقم الهاتف/واتساب).</li>
+        <li><strong>تخصيص السعر في الـ PDF فقط:</strong> يتيح للبروكر إدخال سعر عرض مخصص (يومي / شهري / سنوي) لكل عقار داخل ملف الـ PDF مع بقاء السعر الأصلي محفوظاً داخل التطبيق دون تغيير.</li>
+        <li><strong>خيارات العرض (Toggles):</strong> إظهار رقم الهاتف، إظهار رقم واتساب، إظهار الشعار واسم العلامة التجارية، وإرفاق خريطة الموقع العام.</li>
+        <li><strong>التوليد والمشاركة:</strong> أزرار <strong>معاينة كاملة</strong>، <strong>إنشاء ملف PDF</strong>، <strong>حفظ PDF</strong>، و<strong>مشاركة الملف</strong>.</li>
+      </ul>
+
+      <h4 id="sec-4-4-4" class="sec-h3" data-toc="3">4.4.4 مشاركة رابط المحفوظات (Collection Deep Linking)</h4>
+      <ul class="doc-list">
+        <li>ينشئ البروكر رابطاً تفاعلياً موحداً يضم العقارات المختارة من المحفوظات.</li>
+        <li>عند فتح العميل للرابط (سواء على الويب أو عبر التطبيق)، تعرض الشاشة العقارات المختارة فقط مدمجة بهوية البروكر التجارية ورقم تواصله المباشر والأسعار المحددة في العرض، <strong>دون كشف بيانات المالك أو الشركة الأصلية</strong>.</li>
+      </ul>
+
+      <h4 id="sec-4-4-5" class="sec-h3" data-toc="3">4.4.5 تفاصيل العقار (نسخة البروكر)</h4>
+      <ul class="doc-list">
+        <li>معرض الصور (<bdi dir="ltr" class="bidi-isolate">1 / 8</bdi>)، كود الوحدة (مثل <bdi dir="ltr" class="bidi-isolate">AM-204</bdi>)، العنوان، والأسعار الأصلية المعتمدة للمالك (للقراءة فقط).</li>
+        <li>مواصفات العقار، الوصف، والموقع الجغرافي مع زر <strong>فتح في خرائط Google</strong>.</li>
+        <li><strong>تواصل حصري للبروكر:</strong> بطاقة بيانات المالك أو الشركة مع أزرار <strong>محادثة واتساب</strong> و<strong>اتصال هاتفي</strong> لتنسيق وحجز المعاينات.</li>
+      </ul>
+
+      <h4 id="sec-4-4-6" class="sec-h3" data-toc="3">4.4.6 باقات اشتراك البروكر المستقل (محدثة)</h4>
+      <table class="brd-table">
+        <thead><tr><th>الباقة</th><th>شهرياً</th><th>سنوياً (خصم 16.67%)</th><th>إجمالي الوحدات الخاصة</th><th>عادية</th><th>مميزة</th><th>نطاق الصلاحية</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Standard</strong></td><td>500 ج.م</td><td>5,000 ج.م</td><td>0</td><td>0</td><td>0</td><td>البحث، معرفة العمولات، التواصل، وعروض PDF/الروابط فقط دون رفع وحدات خاصة.</td></tr>
+          <tr><td><strong>Plus</strong></td><td>1,000 ج.م</td><td>10,000 ج.م</td><td>5</td><td>4</td><td>1</td><td>كافة الأدوات + إضافة وإدارة حتى 5 وحدات خاصة بالبروكر.</td></tr>
+          <tr><td><strong>Premium (الأكثر شيوعاً)</strong></td><td>2,000 ج.م</td><td>20,000 ج.م</td><td>15</td><td>12</td><td>3</td><td>كافة الأدوات + إضافة وإدارة حتى 15 وحدة خاصة بالبروكر.</td></tr>
+          <tr><td><strong>Ultimate</strong></td><td>4,000 ج.م</td><td>40,000 ج.م</td><td>40</td><td>32</td><td>8</td><td>كافة الأدوات + إضافة وإدارة حتى 40 وحدة خاصة بالبروكر.</td></tr>
+        </tbody>
+      </table>
+
+      <h4 id="sec-4-4-7" class="sec-h3" data-toc="3">4.4.7 إدارة الاشتراك والدفع الإلكتروني والفواتير</h4>
+      <ul class="doc-list">
+        <li><strong>باقتك الحالية:</strong> نسبة الأيام المتبقية، تاريخ البدء والانتهاء، تفعيل/إلغاء الدفع التلقائي، التجديد المبكر، الترقية، وسجل الفواتير مع تحميل <strong>فاتورة PDF</strong>.</li>
+        <li><strong>إتمام الدفع:</strong> اختيار الوسيلة (بطاقة بنكية Visa/Mastercard/Meeza بتشفير 256-bit، محفظة إلكترونية فودافون كاش/إنستاباي، فوري)، ثم شاشة <strong>تم الاشتراك بنجاح</strong> أو شاشة <strong>تعذر إتمام الدفع</strong> مع الأسباب الشائعة وزر إعادة المحاولة.</li>
+      </ul>
+
+      <!-- 4.5 Company & Team -->
+      <h3 id="sec-4-5" class="sec-h2" data-toc="2">4.5 التطبيق — واجهة الشركة العقارية وفريق العمل</h3>
+
+      <h4 id="sec-4-5-1" class="sec-h3" data-toc="3">4.5.1 تسجيل شركة عقارية</h4>
+      <ul class="doc-list">
+        <li><strong>بيانات الشركة:</strong> اسم الشركة التجاري، رقم الاتصال المباشر، رقم واتساب المعتمد، البريد الإلكتروني، عنوان المقر الرئيسي.</li>
+        <li><strong>المستندات التجارية (اختيارية):</strong> السجل التجاري الساري والبطاقة الضريبية (<bdi dir="ltr" class="bidi-isolate">PDF/JPG/PNG</bdi> حتى 10MB) للحصول على شارة «شركة موثقة».</li>
+        <li><strong>التسجيل الفوري بدون سجل تجاري:</strong> اعتماد مؤقت عبر رفع هوية الممثل القانوني أو المسؤول عن إدارة العقارات (بطاقة أو جواز سفر وجهين).</li>
+      </ul>
+
+      <h4 id="sec-4-5-2" class="sec-h3" data-toc="3">4.5.2 لوحة تحكم الشركة</h4>
+      <ul class="doc-list">
+        <li>تعرض بيانات الشركة السريعة مع زر <strong>تعديل البيانات</strong>، وزر <strong>إضافة عقار جديد</strong>.</li>
+        <li>إحصائيات العقارات (إجمالي العقارات، متاح للإيجار، غير متاح) بتحديث فوري.</li>
+        <li>قائمة عقاراتي مع أزرار <strong>تغيير الحالة</strong> السريع و<strong>تعديل</strong>، بالإضافة لقسم <strong>فريق العمل</strong> (الإجمالي/النشط + إضافة موظف + إدارة الموظفين).</li>
+      </ul>
+
+      <h4 id="sec-4-5-3" class="sec-h3" data-toc="3">4.5.3 معالج إضافة عقار جديد (5 خطوات)</h4>
+      <ul class="doc-list">
+        <li><strong>الخطوة 1 (الأساسية):</strong> اسم العقار، نوع العقار (شقة، فيلا، دوبلكس، بنتهاوس، استوديو، محل تجاري، مكتب إداري، عقار فندقي، شاليه، أخرى)، وصف العقار (حتى 500 حرف).</li>
+        <li><strong>الخطوة 2 (الموقع والمواصفات):</strong> المحافظة، المدينة، المنطقة/الحي، اسم الكمبوند/المول (اختياري)، العنوان التفصيلي، تحديد الموقع الدقيق على الخريطة، المساحة (م²)، غرف النوم، الحمامات، غرف الاستقبال، الدور، مستوى التشطيب، المميزات والفرش، وموعد الإتاحة (متاح حالياً أو خلال فترة محددة من–إلى).</li>
+        <li><strong>الخطوة 3 (الأسعار وتمييز العقار):</strong> الإيجار الأسبوعي، الإيجار الشهري، الإيجار السنوي، عمولة البروكر، وخيار تمييز العقار (عادي vs مميز من رصيد الباقة).</li>
+        <li><strong>الخطوة 4 (الصور):</strong> صورة الغلاف الرسمية (<bdi dir="ltr" class="bidi-isolate">16:9</bdi>) + 4 إلى 6 صور إضافية (<bdi dir="ltr" class="bidi-isolate">JPG/PNG/WEBP</bdi> حتى 10MB) مع إعادة الترتيب بالسحب وتعيين كغلاف.</li>
+        <li><strong>الخطوة 5 (المراجعة والنشر):</strong> ملخص شامل لجميع البيانات مع أزرار تعديل لكل قسم، إقرار صحة البيانات، وزر النشر ← شاشة <strong>تم نشر العقار بنجاح</strong>.</li>
+      </ul>
+
+      <h4 id="sec-4-5-4" class="sec-h3" data-toc="3">4.5.4 باقات اشتراك الشركات وحدود الموظفين (محدثة)</h4>
+      <table class="brd-table">
+        <thead><tr><th>الباقة</th><th>شهرياً</th><th>سنوياً (خصم 16.67%)</th><th>إجمالي الوحدات</th><th>عادية</th><th>مميزة</th><th>الحد الأقصى للموظفين</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Standard</strong></td><td>5,000 ج.م</td><td>50,000 ج.م</td><td>40</td><td>32</td><td>8</td><td><strong>حتى 10 موظفين</strong></td></tr>
+          <tr><td><strong>Plus (الأكثر توازناً)</strong></td><td>7,000 ج.م</td><td>70,000 ج.م</td><td>100</td><td>80</td><td>20</td><td><strong>حتى 15 موظف</strong></td></tr>
+          <tr><td><strong>Premium</strong></td><td>10,000 ج.م</td><td>100,000 ج.م</td><td>200</td><td>160</td><td>40</td><td><strong>حتى 30 موظف</strong></td></tr>
+        </tbody>
+      </table>
+
+      <h4 id="sec-4-5-5" class="sec-h3" data-toc="3">4.5.5 نظام أدوار وصلاحيات فريق الشركة</h4>
+      <table class="brd-table">
+        <thead><tr><th>الدور الوظيفي</th><th>الحد المسموح</th><th>الصلاحيات المتاحة</th><th>الاستثناءات والقيود</th></tr></thead>
+        <tbody>
+          <tr><td><strong>مالك الشركة (Owner)</strong></td><td>1 (رئيسي)</td><td>كافة الصلاحيات الإدارية والتشغيلية والمالية والسيادية.</td><td>لا يوجد.</td></tr>
+          <tr><td><strong>مدير حساب / مشرف (Co-Owner / Manager)</strong></td><td>حتى 3 أشخاص (ضمن حد الباقة)</td><td>كافة صلاحيات الأونر: إضافة وتعديل وحذف أي عقار، إدارة الموظفين، الموافقة على تغيير أرقام الموظفين، إدارة الإعلانات المميزة، تعديل بيانات الشركة.</td><td><strong>لا يحق له:</strong> حذف حساب الشركة نهائياً، إلغاء أو تغيير الاشتراك الرئيسي، أو حذف/تعديل حساب المالك الرئيسي.</td></tr>
+          <tr><td><strong>موظف عقارات (Employee)</strong></td><td>حسب الباقة (10/15/30)</td><td>إضافة عقارات، تعديل وتغيير حالة العقارات الخاصة به فقط، ومشاركة عقارات الشركة برقم الواتساب الخاص به.</td><td><strong>لا يحق له:</strong> حذف العقارات، تعديل عقارات زملائه، أو إدارة بيانات الشركة والاشتراكات والموظفين.</td></tr>
+        </tbody>
+      </table>
+
+      <h4 id="sec-4-5-6" class="sec-h3" data-toc="3">4.5.6 إدارة الموظفين وواجهات الموظف</h4>
+      <ul class="doc-list">
+        <li><strong>إضافة موظف:</strong> إدخال الاسم، رقم هاتف تسجيل الدخول، رقم الواتساب (مع خيار نفس الرقم)، وتحديد الدور (مشرف / موظف) ثم إرسال الدعوة ← تظهر للموظف شاشة الترحيب «أهلاً بك في فريقنا» عند التفعيل.</li>
+        <li><strong>تعديل رقم الهاتف:</strong> يعدل الموظف رقم الواتساب مباشرة؛ أما رقم هاتف الدخول فيرسل <strong>طلب تغيير رقم الهاتف</strong> يظهر لإدارة الشركة للموافقة أو الرفض.</li>
+        <li><strong>واجهة الموظف:</strong> لوحة تحكم بملخص عقارات الشركة مع شارة «عقاري» على وحداته الخاصة، تبويب «كل العقارات / عقاراتي»، ومركز التنبيهات (إضافة، تعديل، تغيير حالة، حذف عقار، موافقة تغيير رقم).</li>
+        <li><strong>الإعدادات والملف العام:</strong> شاشة ملف الشركة العام (نظام العمولة، العقارات)، تعديل بيانات الشركة، المستندات الرسمية، سياسة الخصوصية، والأسئلة الشائعة.</li>
+      </ul>
+
+      <!-- 4.6 Admin Panel -->
+      <h3 id="sec-4-6" class="sec-h2" data-toc="2">4.6 ثانياً: لوحة تحكم الإدارة (Admin Control Panel)</h3>
+      <ul class="doc-list">
+        <li><strong>الرئيسية (الإحصائيات العامة):</strong> إجمالي المستأجرين، الملاك، البروكرز، الشركات، العقارات (متاحة/مؤجرة/مميزة)، الاشتراكات النشطة، الإيرادات، وطلبات التوثيق والبلاغات المعلقة.</li>
+        <li><strong>إدارة الصلاحيات ومديري النظام (RBAC):</strong> إنشاء أدوار مخصصة وتعيين مديري نظام فرعيين بصلاحيات (عرض، إضافة، تعديل، تفعيل، تعطيل، حذف).</li>
+        <li><strong>إدارة المستخدمين:</strong> استعراض وبحث وتفعيل وتعطيل وحظر حسابات المستأجرين، الملاك، البروكرز المستقلين، الشركات العقارية، والموظفين.</li>
+        <li><strong>إدارة طلبات التوثيق (KYC):</strong> مراجعة بطاقات الهوية وجوازات السفر والسجلات التجارية والبطاقات الضريبية مع زر <strong>قبول</strong> (يمنح شارة موثق) أو <strong>رفض مع ذكر السبب</strong>.</li>
+        <li><strong>إدارة العقارات والإعلانات المميزة:</strong> متابعة كافة الوحدات المعروضة، مراجعة المخالفات، ومتابعة حصص التمييز.</li>
+        <li><strong>إدارة الباقات والاشتراكات والفواتير:</strong> تعديل أسعار ومزايا باقات الملاك والبروكرز والشركات وباقات الإعلانات المميزة الإضافية، وعرض الفواتير وسجل الدفع.</li>
+        <li><strong>إدارة بلاغات الاحتيال والشكاوى:</strong> استقبال بلاغات الشركات ضد الوسطاء المتحايلين بحساب مستأجر مجاني، والتحقق بالكود وتنفيذ الحظر الفوري.</li>
+        <li><strong>إدارة المناطق والمحتوى الثابت والإشعارات:</strong> إدارة الدول/المحافظات/المدن/الأحياء، أنواع العقارات والمرافق، صفحات الشروط والخصوصية والأسئلة الشائعة، رسائل الدعم، وإرسال الإشعارات الفورية.</li>
+      </ul>
+
+      <!-- 5. Missing Screens Audit -->
+      <h2 id="sec-5" class="sec-h1" data-toc="1">5. حصر الشاشات الناقصة والملاحظات التصميمية</h2>
+      <p class="text-sm text-slate-600 mb-3">تمت مطابقة التصميم الحالي (<bdi dir="ltr" class="bidi-isolate">61</bdi> صفحة + صور الباقات المحدثة) ورصد النقاط التالية لاستكمالها من فريق الـ <bdi dir="ltr" class="bidi-isolate">UI/UX</bdi>:</p>
+      <table class="brd-table">
+        <thead><tr><th>م</th><th>الشاشة / الملاحظة</th><th>المسار (Flow)</th><th>التفصيل المطلوب</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>شاشة تسجيل الدخول ونسيت كلمة المرور</td><td>مشترك (كل الأدوار)</td><td>غير موجودة في ملف التصميم ومطلوبة لدخول المستخدمين المسجلين واستعادة كلمة المرور.</td></tr>
+          <tr><td>2</td><td>شاشة تفاصيل العقار للمستأجر</td><td>المستأجر</td><td>مطلوبة لعرض العقار للمستأجر بدون عمولة البروكر ومع زر الواتساب المرمز.</td></tr>
+          <tr><td>3</td><td>شاشة المفضلة + شاشة حسابي للمستأجر</td><td>المستأجر</td><td>موجودتان في شريط التنقل السفلي للمستأجر ويلزم تصميمهما.</td></tr>
+          <tr><td>4</td><td>شاشات إضافة وتعديل عقار للمالك</td><td>مالك العقار</td><td>توحيد أو تخصيص معالج إضافة العقار للمالك بدون قسم الموظفين.</td></tr>
+          <tr><td>5</td><td>شاشات إضافة وإدارة وحدات البروكر</td><td>البروكر المستقل</td><td>مطلوبة لباقات Plus / Premium / Ultimate التي تمنح البروكر 5 / 15 / 40 وحدة خاصة.</td></tr>
+          <tr><td>6</td><td>شاشة شراء إعلانات مميزة إضافية (Add-on)</td><td>المالك / الشركة / البروكر</td><td>مطلوبة عند الضغط على زر «شراء إعلانات مميزة إضافية».</td></tr>
+          <tr><td>7</td><td>شاشة عرض رابط المحفوظات للعميل (Collection View)</td><td>البروكر (ويب/تطبيق)</td><td>الشاشة التي يفتحها العميل من الـ Deep Link بهوية البروكر فقط.</td></tr>
+          <tr><td>8</td><td>اختيار دور الموظف (مشرف vs موظف)</td><td>الشركة العقارية</td><td>إضافة حقل اختيار الدور في شاشة «إضافة موظف جديد» لدعم صلاحية Co-Owner (بحد أقصى 3).</td></tr>
+          <tr><td>9</td><td>تصحيح إملائي في باقات الملاك</td><td>باقات الملاك</td><td>تصحيح نص زر الباقة الوسطى من «اختر الجاقة» إلى «اختر الباقة».</td></tr>
+        </tbody>
+      </table>
+
+      <!-- 6. User Flows Visual Appendix -->
+      <h2 id="sec-6" class="sec-h1" data-toc="1">6. ملحق تدفق الشاشات (User Flows Visual Appendix)</h2>
+      <p class="text-sm text-slate-600 mb-4">يستعرض هذا القسم شاشات كل مستخدم جنباً إلى جنب حسب التسلسل الفعلي، مع تكرار الشاشات المشتركة داخل كل مسار وإيضاح مواضع الشاشات الناقصة. (اضغط على أي شاشة لتكبيرها).</p>
+
+      
+        <section id="flow-onboarding" class="mt-8 pt-4 border-t border-slate-100">
+          <h3 class="text-lg font-bold text-blue-800 mb-1">6.1 مسار البداية واختيار الحساب (Onboarding & Entry Flow)</h3>
+          <p class="text-sm text-slate-600 mb-4">يبدأ من الشاشة الافتتاحية ثم شاشات التعريف الثلاث، ثم اختيار المسار (باحث عن عقار أو شريك عقاري) ثم اختيار نوع الشريك.</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_23.png', '(1) الشاشة الافتتاحية')">
+                  <img src="assets/screens/page_23.png" alt="الشاشة الافتتاحية" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(1) الشاشة الافتتاحية</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_24.png', '(2) تعريف (1)')">
+                  <img src="assets/screens/page_24.png" alt="تعريف (1)" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(2) تعريف (1)</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_25.png', '(3) تعريف (2)')">
+                  <img src="assets/screens/page_25.png" alt="تعريف (2)" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(3) تعريف (2)</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_26.png', '(4) تعريف (3)')">
+                  <img src="assets/screens/page_26.png" alt="تعريف (3)" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(4) تعريف (3)</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_27.png', '(5) اختيار المسار')">
+                  <img src="assets/screens/page_27.png" alt="اختيار المسار" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(5) اختيار المسار</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_28.png', '(6) اختيار نوع الشريك')">
+                  <img src="assets/screens/page_28.png" alt="اختيار نوع الشريك" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(6) اختيار نوع الشريك</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="h-64 rounded-lg border-2 border-dashed border-red-300 bg-red-50/70 flex flex-col items-center justify-center p-3 text-center">
+                  <span class="text-red-600 font-bold text-sm mb-1">⚠ شاشة ناقصة</span>
+                  <span class="text-red-500 text-xs leading-relaxed">غير موجودة في ملف التصميم الحالي — يلزم إضافتها</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-red-700">(7) تسجيل الدخول</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="h-64 rounded-lg border-2 border-dashed border-red-300 bg-red-50/70 flex flex-col items-center justify-center p-3 text-center">
+                  <span class="text-red-600 font-bold text-sm mb-1">⚠ شاشة ناقصة</span>
+                  <span class="text-red-500 text-xs leading-relaxed">غير موجودة في ملف التصميم الحالي — يلزم إضافتها</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-red-700">(8) نسيت كلمة المرور</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="flow-tenant" class="mt-8 pt-4 border-t border-slate-100">
+          <h3 class="text-lg font-bold text-blue-800 mb-1">6.2 مسار المستأجر / الباحث عن عقار (Tenant Flow)</h3>
+          <p class="text-sm text-slate-600 mb-4">رحلة المستأجر من إنشاء الحساب وتأكيد OTP، ثم تصفح الرئيسية والبحث التلقائي والفلاتر المتقدمة والنتائج.</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_27.png', '(1) اختيار باحث عن عقار')">
+                  <img src="assets/screens/page_27.png" alt="اختيار باحث عن عقار" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(1) اختيار باحث عن عقار</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_55.png', '(2) إنشاء حساب مستأجر')">
+                  <img src="assets/screens/page_55.png" alt="إنشاء حساب مستأجر" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(2) إنشاء حساب مستأجر</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_56.png', '(3) تأكيد الهاتف OTP')">
+                  <img src="assets/screens/page_56.png" alt="تأكيد الهاتف OTP" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(3) تأكيد الهاتف OTP</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_57.png', '(4) الرئيسية للمستأجر')">
+                  <img src="assets/screens/page_57.png" alt="الرئيسية للمستأجر" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(4) الرئيسية للمستأجر</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_58.png', '(5) إكمال تلقائي للبحث')">
+                  <img src="assets/screens/page_58.png" alt="إكمال تلقائي للبحث" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(5) إكمال تلقائي للبحث</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_59.png', '(6) الفلاتر المتقدمة')">
+                  <img src="assets/screens/page_59.png" alt="الفلاتر المتقدمة" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(6) الفلاتر المتقدمة</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_60.png', '(7) نتائج البحث')">
+                  <img src="assets/screens/page_60.png" alt="نتائج البحث" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(7) نتائج البحث</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_61.png', '(8) لا توجد نتائج')">
+                  <img src="assets/screens/page_61.png" alt="لا توجد نتائج" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(8) لا توجد نتائج</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="h-64 rounded-lg border-2 border-dashed border-red-300 bg-red-50/70 flex flex-col items-center justify-center p-3 text-center">
+                  <span class="text-red-600 font-bold text-sm mb-1">⚠ شاشة ناقصة</span>
+                  <span class="text-red-500 text-xs leading-relaxed">غير موجودة في ملف التصميم الحالي — يلزم إضافتها</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-red-700">(9) تفاصيل العقار (مستأجر)</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="h-64 rounded-lg border-2 border-dashed border-red-300 bg-red-50/70 flex flex-col items-center justify-center p-3 text-center">
+                  <span class="text-red-600 font-bold text-sm mb-1">⚠ شاشة ناقصة</span>
+                  <span class="text-red-500 text-xs leading-relaxed">غير موجودة في ملف التصميم الحالي — يلزم إضافتها</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-red-700">(10) المفضلة</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="h-64 rounded-lg border-2 border-dashed border-red-300 bg-red-50/70 flex flex-col items-center justify-center p-3 text-center">
+                  <span class="text-red-600 font-bold text-sm mb-1">⚠ شاشة ناقصة</span>
+                  <span class="text-red-500 text-xs leading-relaxed">غير موجودة في ملف التصميم الحالي — يلزم إضافتها</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-red-700">(11) حسابي (مستأجر)</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="flow-owner" class="mt-8 pt-4 border-t border-slate-100">
+          <h3 class="text-lg font-bold text-blue-800 mb-1">6.3 مسار مالك العقار (Property Owner Flow)</h3>
+          <p class="text-sm text-slate-600 mb-4">رحلة المالك من التسجيل وتوثيق الهوية، ثم الباقات والدفع، ولوحة التحكم وإدارة العقارات والإعلانات المميزة والحساب.</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_28.png', '(1) اختيار مالك عقاري')">
+                  <img src="assets/screens/page_28.png" alt="اختيار مالك عقاري" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(1) اختيار مالك عقاري</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_01.png', '(2) تسجيل مالك وتوثيق KYC')">
+                  <img src="assets/screens/page_01.png" alt="تسجيل مالك وتوثيق KYC" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(2) تسجيل مالك وتوثيق KYC</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/extra_pkg_owner.png', '(3) باقات الملاك')">
+                  <img src="assets/screens/extra_pkg_owner.png" alt="باقات الملاك" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(3) باقات الملاك</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_16.png', '(4) إتمام الدفع')">
+                  <img src="assets/screens/page_16.png" alt="إتمام الدفع" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(4) إتمام الدفع</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_02.png', '(5) رئيسية المالك')">
+                  <img src="assets/screens/page_02.png" alt="رئيسية المالك" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(5) رئيسية المالك</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_03.png', '(6) عقاراتي (فارغة)')">
+                  <img src="assets/screens/page_03.png" alt="عقاراتي (فارغة)" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(6) عقاراتي (فارغة)</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_04.png', '(7) قائمة عقاراتي')">
+                  <img src="assets/screens/page_04.png" alt="قائمة عقاراتي" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(7) قائمة عقاراتي</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_32.png', '(8) إضافة عقار (الويزارد)')">
+                  <img src="assets/screens/page_32.png" alt="إضافة عقار (الويزارد)" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(8) إضافة عقار (الويزارد)</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/extra_featured_overview.png', '(9) الإعلانات المميزة')">
+                  <img src="assets/screens/extra_featured_overview.png" alt="الإعلانات المميزة" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(9) الإعلانات المميزة</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/extra_featured_manage.png', '(10) إدارة الوحدات المميزة')">
+                  <img src="assets/screens/extra_featured_manage.png" alt="إدارة الوحدات المميزة" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(10) إدارة الوحدات المميزة</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_20.png', '(11) ملف المالك العام')">
+                  <img src="assets/screens/page_20.png" alt="ملف المالك العام" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(11) ملف المالك العام</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_05.png', '(12) حسابي (المالك)')">
+                  <img src="assets/screens/page_05.png" alt="حسابي (المالك)" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(12) حسابي (المالك)</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="flow-broker" class="mt-8 pt-4 border-t border-slate-100">
+          <h3 class="text-lg font-bold text-blue-800 mb-1">6.4 مسار البروكر المستقل (Independent Broker Flow)</h3>
+          <p class="text-sm text-slate-600 mb-4">رحلة البروكر من التسجيل وتفعيل الهوية المستعارة، ثم الباقات والدفع، والبحث والمحفوظات وتجهيز PDF ومشاركة رابط المحفوظات.</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_28.png', '(1) اختيار بروكر مستقل')">
+                  <img src="assets/screens/page_28.png" alt="اختيار بروكر مستقل" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(1) اختيار بروكر مستقل</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_06.png', '(2) تسجيل البروكر والهوية')">
+                  <img src="assets/screens/page_06.png" alt="تسجيل البروكر والهوية" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(2) تسجيل البروكر والهوية</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/extra_pkg_broker.png', '(3) باقات البروكر المحدثة')">
+                  <img src="assets/screens/extra_pkg_broker.png" alt="باقات البروكر المحدثة" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(3) باقات البروكر المحدثة</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_16.png', '(4) إتمام الدفع')">
+                  <img src="assets/screens/page_16.png" alt="إتمام الدفع" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(4) إتمام الدفع</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_17.png', '(5) نجاح الاشتراك')">
+                  <img src="assets/screens/page_17.png" alt="نجاح الاشتراك" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(5) نجاح الاشتراك</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_18.png', '(6) تعذر الدفع')">
+                  <img src="assets/screens/page_18.png" alt="تعذر الدفع" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(6) تعذر الدفع</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_07.png', '(7) رئيسية البروكر')">
+                  <img src="assets/screens/page_07.png" alt="رئيسية البروكر" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(7) رئيسية البروكر</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_08.png', '(8) البحث التلقائي')">
+                  <img src="assets/screens/page_08.png" alt="البحث التلقائي" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(8) البحث التلقائي</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_11.png', '(9) تفاصيل العقار (بروكر)')">
+                  <img src="assets/screens/page_11.png" alt="تفاصيل العقار (بروكر)" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(9) تفاصيل العقار (بروكر)</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_09.png', '(10) المحفوظات')">
+                  <img src="assets/screens/page_09.png" alt="المحفوظات" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(10) المحفوظات</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_10.png', '(11) تجهيز بروشور PDF')">
+                  <img src="assets/screens/page_10.png" alt="تجهيز بروشور PDF" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(11) تجهيز بروشور PDF</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="h-64 rounded-lg border-2 border-dashed border-red-300 bg-red-50/70 flex flex-col items-center justify-center p-3 text-center">
+                  <span class="text-red-600 font-bold text-sm mb-1">⚠ شاشة ناقصة</span>
+                  <span class="text-red-500 text-xs leading-relaxed">غير موجودة في ملف التصميم الحالي — يلزم إضافتها</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-red-700">(12) عرض رابط المحفوظات</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_14.png', '(13) تفاصيل الباقة والفواتير')">
+                  <img src="assets/screens/page_14.png" alt="تفاصيل الباقة والفواتير" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(13) تفاصيل الباقة والفواتير</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_13.png', '(14) حسابي (البروكر)')">
+                  <img src="assets/screens/page_13.png" alt="حسابي (البروكر)" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(14) حسابي (البروكر)</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="h-64 rounded-lg border-2 border-dashed border-red-300 bg-red-50/70 flex flex-col items-center justify-center p-3 text-center">
+                  <span class="text-red-600 font-bold text-sm mb-1">⚠ شاشة ناقصة</span>
+                  <span class="text-red-500 text-xs leading-relaxed">غير موجودة في ملف التصميم الحالي — يلزم إضافتها</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-red-700">(15) إضافة وحدات البروكر</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="flow-company" class="mt-8 pt-4 border-t border-slate-100">
+          <h3 class="text-lg font-bold text-blue-800 mb-1">6.5 مسار الشركة العقارية (Real Estate Company Flow)</h3>
+          <p class="text-sm text-slate-600 mb-4">رحلة الشركة من التسجيل والتوثيق، ثم الباقات، ولوحة التحكم، ومعالج إضافة العقار من 5 خطوات، وإدارة الموظفين والإعدادات.</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_28.png', '(1) اختيار شركة عقارية')">
+                  <img src="assets/screens/page_28.png" alt="اختيار شركة عقارية" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(1) اختيار شركة عقارية</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_29.png', '(2) تسجيل الشركة والوثائق')">
+                  <img src="assets/screens/page_29.png" alt="تسجيل الشركة والوثائق" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(2) تسجيل الشركة والوثائق</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/extra_pkg_company.png', '(3) باقات الشركات المحدثة')">
+                  <img src="assets/screens/extra_pkg_company.png" alt="باقات الشركات المحدثة" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(3) باقات الشركات المحدثة</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_30.png', '(4) رئيسية الشركة')">
+                  <img src="assets/screens/page_30.png" alt="رئيسية الشركة" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(4) رئيسية الشركة</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_32.png', '(5) إضافة عقار (1- الأساسية)')">
+                  <img src="assets/screens/page_32.png" alt="إضافة عقار (1- الأساسية)" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(5) إضافة عقار (1- الأساسية)</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_33.png', '(6) إضافة عقار (2- الموقع)')">
+                  <img src="assets/screens/page_33.png" alt="إضافة عقار (2- الموقع)" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(6) إضافة عقار (2- الموقع)</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_34.png', '(7) إضافة عقار (3- الأسعار)')">
+                  <img src="assets/screens/page_34.png" alt="إضافة عقار (3- الأسعار)" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(7) إضافة عقار (3- الأسعار)</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_35.png', '(8) إضافة عقار (4- الصور)')">
+                  <img src="assets/screens/page_35.png" alt="إضافة عقار (4- الصور)" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(8) إضافة عقار (4- الصور)</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_36.png', '(9) إضافة عقار (5- المراجعة)')">
+                  <img src="assets/screens/page_36.png" alt="إضافة عقار (5- المراجعة)" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(9) إضافة عقار (5- المراجعة)</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_37.png', '(10) تم نشر العقار')">
+                  <img src="assets/screens/page_37.png" alt="تم نشر العقار" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(10) تم نشر العقار</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_38.png', '(11) الموظفون (فارغ)')">
+                  <img src="assets/screens/page_38.png" alt="الموظفون (فارغ)" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(11) الموظفون (فارغ)</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_39.png', '(12) قائمة الموظفين')">
+                  <img src="assets/screens/page_39.png" alt="قائمة الموظفين" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(12) قائمة الموظفين</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_40.png', '(13) إضافة موظف جديد')">
+                  <img src="assets/screens/page_40.png" alt="إضافة موظف جديد" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(13) إضافة موظف جديد</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_46.png', '(14) مراجعة تغيير رقم موظف')">
+                  <img src="assets/screens/page_46.png" alt="مراجعة تغيير رقم موظف" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(14) مراجعة تغيير رقم موظف</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/extra_featured_manage.png', '(15) إدارة الوحدات المميزة')">
+                  <img src="assets/screens/extra_featured_manage.png" alt="إدارة الوحدات المميزة" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(15) إدارة الوحدات المميزة</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_19.png', '(16) ملف الشركة العام')">
+                  <img src="assets/screens/page_19.png" alt="ملف الشركة العام" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(16) ملف الشركة العام</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_31.png', '(17) إعدادات وحساب الشركة')">
+                  <img src="assets/screens/page_31.png" alt="إعدادات وحساب الشركة" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(17) إعدادات وحساب الشركة</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_47.png', '(18) بيانات الشركة')">
+                  <img src="assets/screens/page_47.png" alt="بيانات الشركة" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(18) بيانات الشركة</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_48.png', '(19) المستندات الرسمية')">
+                  <img src="assets/screens/page_48.png" alt="المستندات الرسمية" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(19) المستندات الرسمية</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_49.png', '(20) سياسة الخصوصية')">
+                  <img src="assets/screens/page_49.png" alt="سياسة الخصوصية" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(20) سياسة الخصوصية</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_50.png', '(21) الأسئلة الشائعة')">
+                  <img src="assets/screens/page_50.png" alt="الأسئلة الشائعة" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(21) الأسئلة الشائعة</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="flow-employee" class="mt-8 pt-4 border-t border-slate-100">
+          <h3 class="text-lg font-bold text-blue-800 mb-1">6.6 مسار موظف الشركة (Company Employee Flow)</h3>
+          <p class="text-sm text-slate-600 mb-4">رحلة الموظف من تفعيل الدعوة، ثم لوحة التحكم وعرض عقارات الشركة وعقاراته الخاصة، ومركز التنبيهات، وحسابه وطلب تغيير الهاتف.</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_41.png', '(1) تفعيل دعوة الموظف')">
+                  <img src="assets/screens/page_41.png" alt="تفعيل دعوة الموظف" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(1) تفعيل دعوة الموظف</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_42.png', '(2) رئيسية الموظف')">
+                  <img src="assets/screens/page_42.png" alt="رئيسية الموظف" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(2) رئيسية الموظف</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_43.png', '(3) عقارات الشركة / عقاراتي')">
+                  <img src="assets/screens/page_43.png" alt="عقارات الشركة / عقاراتي" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(3) عقارات الشركة / عقاراتي</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_32.png', '(4) إضافة عقار (الويزارد)')">
+                  <img src="assets/screens/page_32.png" alt="إضافة عقار (الويزارد)" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(4) إضافة عقار (الويزارد)</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_44.png', '(5) مركز التنبيهات')">
+                  <img src="assets/screens/page_44.png" alt="مركز التنبيهات" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(5) مركز التنبيهات</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_45.png', '(6) حساب الموظف وتغيير الرقم')">
+                  <img src="assets/screens/page_45.png" alt="حساب الموظف وتغيير الرقم" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(6) حساب الموظف وتغيير الرقم</div>
+            </div>
+            <div class="flex flex-col">
+              
+                <div class="screen-thumb cursor-pointer group relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50" onclick="openLightbox('assets/screens/page_20.png', '(7) ملف الموظف العام')">
+                  <img src="assets/screens/page_20.png" alt="ملف الموظف العام" loading="lazy" class="w-full h-64 object-contain mx-auto transition-transform duration-200 group-hover:scale-[1.03]">
+                  <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">تكبير</span>
+                </div>
+              <div class="mt-2 text-center text-xs font-bold text-slate-800">(7) ملف الموظف العام</div>
+            </div>
+          </div>
+        </section>
+
+      <!-- Footer -->
+      <footer class="mt-12 pt-6 border-t-2 border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div>
+          إعداد المهندس: <strong class="text-slate-800">م. محمد السيد حسين — Logic Craft</strong> (استشاري تطوير التطبيقات والحلول السحابية)
+        </div>
+        <div class="flex items-center gap-4">
+          <span>واتساب: <bdi dir="ltr" class="bidi-isolate font-bold text-slate-800">+20 127 556 6392</bdi></span>
+          <span>بريد: <bdi dir="ltr" class="bidi-isolate font-bold text-slate-800">mohamedelsayedhussien@gmail.com</bdi></span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Mobile TOC Drawer -->
+  <div id="mobileTocDrawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-900/50" onclick="toggleMobileToc()"></div>
+    <div class="absolute top-0 right-0 bottom-0 w-80 bg-white p-4 overflow-y-auto shadow-xl">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
+        <span class="font-extrabold text-slate-900">فهرس الوثيقة</span>
+        <button onclick="toggleMobileToc()" class="px-2 py-1 text-xs font-bold bg-slate-100 rounded">إغلاق ✕</button>
+      </div>
+      <nav id="mobileTocList" class="space-y-0.5"></nav>
+    </div>
+  </div>
+
+  <!-- Floating Review Comments Button -->
+  <button id="reviewFab" onclick="toggleReviewDrawer()"
+          class="fixed bottom-5 left-5 z-40 flex items-center gap-2 px-4 py-2.5 rounded-full bg-slate-900 hover:bg-blue-900 text-white text-xs font-bold shadow-lg border border-slate-700 transition">
+    <span>💬 ملاحظات المراجعة</span>
+    <span id="reviewCountBadge" class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[11px]">0</span>
+  </button>
+
+  <!-- Review Comments Summary Drawer -->
+  <div id="reviewDrawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-900/50" onclick="toggleReviewDrawer()"></div>
+    <div class="absolute top-0 left-0 bottom-0 w-full max-w-md bg-white p-5 shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
+        <div>
+          <h3 class="font-extrabold text-slate-900 text-base">ملاحظات وتعليقات المراجعة</h3>
+          <p class="text-[11px] text-slate-500">تُحفظ تلقائياً ويمكنك إرسالها بضغطة زر عبر واتساب أو نسخها</p>
+        </div>
+        <button onclick="toggleReviewDrawer()" class="px-2.5 py-1 text-xs font-bold bg-slate-100 rounded-lg">إغلاق ✕</button>
+      </div>
+      <div id="reviewDrawerList" class="flex-1 overflow-y-auto space-y-3 pl-1"></div>
+      <div class="pt-3 mt-3 border-t border-slate-200 space-y-2">
+        <button onclick="sendNotesWhatsApp()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+          إرسال كل الملاحظات عبر واتساب (<bdi dir="ltr" class="bidi-isolate">+20 127 556 6392</bdi>)
+        </button>
+        <div class="flex gap-2">
+          <button onclick="copyNotesSummary()" class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">نسخ الملخص</button>
+          <button onclick="clearAllNotes()" class="py-2 px-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition">مسح الكل</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="relative max-w-md w-full bg-white rounded-2xl p-3 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200">
+        <span id="lightboxCap" class="text-sm font-bold text-slate-900"></span>
+        <button onclick="closeLightbox()" class="px-2.5 py-1 text-xs font-bold bg-slate-100 hover:bg-slate-200 rounded-lg">إغلاق ✕</button>
+      </div>
+      <img id="lightboxImg" src="" alt="" class="w-full max-h-[80vh] object-contain mx-auto rounded-lg">
+    </div>
+  </div>
+
+  <script>
+    // Build Sidebar TOC automatically from headings with [data-toc]
+    const headings = Array.from(document.querySelectorAll('main [data-toc]'));
+    const tocList = document.getElementById('tocList');
+    const mobileTocList = document.getElementById('mobileTocList');
+    const links = [];
+
+    headings.forEach(h => {
+      const lvl = h.getAttribute('data-toc');
+      const a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent;
+      a.className = 'toc-link toc-l' + lvl;
+      a.dataset.id = h.id;
+      tocList.appendChild(a);
+      links.push(a);
+
+      const m = a.cloneNode(true);
+      m.onclick = () => toggleMobileToc();
+      mobileTocList.appendChild(m);
+    });
+
+    // Also include flow sub-sections in TOC
+    document.querySelectorAll('main section[id^="flow-"] > h3').forEach(h => {
+      const sec = h.parentElement;
+      const a = document.createElement('a');
+      a.href = '#' + sec.id;
+      a.textContent = h.textContent;
+      a.className = 'toc-link toc-l2';
+      a.dataset.id = sec.id;
+      tocList.appendChild(a);
+      links.push(a);
+
+      const m = a.cloneNode(true);
+      m.onclick = () => toggleMobileToc();
+      mobileTocList.appendChild(m);
+    });
+
+    // Scroll-spy for active TOC item
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          links.forEach(l => l.classList.toggle('active', l.dataset.id === id));
+        }
+      });
+    }, { rootMargin: '-15% 0px -75% 0px' });
+    document.querySelectorAll('main [data-toc], main section[id^="flow-"]').forEach(el => obs.observe(el));
+
+    function filterToc(q) {
+      const v = q.trim().toLowerCase();
+      links.forEach(l => {
+        l.style.display = l.textContent.toLowerCase().includes(v) ? 'block' : 'none';
+      });
+    }
+    function toggleMobileToc() {
+      document.getElementById('mobileTocDrawer').classList.toggle('hidden');
+    }
+    function openLightbox(src, cap) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCap').textContent = cap;
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+    }
+
+    // Anti-Copy Protection (allow typing/pasting inside inputs & textareas)
+    ['contextmenu', 'copy', 'cut', 'dragstart'].forEach(ev =>
+      document.addEventListener(ev, e => {
+        if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+        e.preventDefault();
+      })
+    );
+    document.addEventListener('keydown', e => {
+      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if ((e.ctrlKey || e.metaKey) && ['c','a','u','s','p'].includes(e.key.toLowerCase())) e.preventDefault();
+      if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'i')) e.preventDefault();
+    });
+
+    // ================= Interactive Section Comments =================
+    const STORAGE_KEY = 'maskan_brd_review_notes_v1';
+    let reviewNotes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+    function saveReviewStore() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(reviewNotes));
+      renderReviewBadge();
+    }
+
+    function renderReviewBadge() {
+      const total = Object.values(reviewNotes).reduce((acc, arr) => acc + arr.length, 0);
+      document.getElementById('reviewCountBadge').textContent = total;
+      headings.forEach(h => {
+        const btn = h.querySelector('.cmt-btn');
+        if (!btn) return;
+        const cnt = (reviewNotes[h.id] || []).length;
+        btn.textContent = cnt > 0 ? `💬 ملاحظات (${cnt})` : '💬 أضف ملاحظة';
+        btn.classList.toggle('has-notes', cnt > 0);
+      });
+    }
+
+    function renderInlineNotes(secId, container) {
+      const list = reviewNotes[secId] || [];
+      container.innerHTML = '';
+      if (list.length === 0) return;
+      list.forEach((n, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs flex items-start justify-between gap-2';
+        card.innerHTML = `
+          <div>
+            <span class="font-bold text-amber-900">${n.author || 'مراجع'}</span>
+            <span class="text-[10px] text-amber-700 mr-1.5">${n.time}</span>
+            <p class="text-slate-800 mt-0.5 leading-relaxed">${n.text}</p>
+          </div>
+          <button onclick="deleteNote('${secId}', ${idx})" class="text-red-500 hover:text-red-700 font-bold px-1">✕</button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    window.deleteNote = function(secId, idx) {
+      if (!reviewNotes[secId]) return;
+      reviewNotes[secId].splice(idx, 1);
+      if (reviewNotes[secId].length === 0) delete reviewNotes[secId];
+      saveReviewStore();
+      const box = document.getElementById('notes-box-' + secId);
+      if (box) renderInlineNotes(secId, box.querySelector('.notes-list'));
+      renderDrawer();
+    };
+
+    headings.forEach(h => {
+      const titleText = h.textContent.trim();
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cmt-btn';
+      btn.textContent = '💬 أضف ملاحظة';
+      h.appendChild(btn);
+
+      const box = document.createElement('div');
+      box.id = 'notes-box-' + h.id;
+      box.className = 'mb-3 space-y-2';
+      box.innerHTML = `
+        <div class="notes-list space-y-1.5"></div>
+        <div class="note-form hidden p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2 allow-select">
+          <div class="flex gap-2">
+            <input type="text" placeholder="اسمك (اختياري)" class="note-author w-40 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:border-blue-500">
+            <input type="text" placeholder="اكتب ملاحظتك أو سؤالك على (${titleText})..." class="note-text flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:border-blue-500">
+            <button type="button" class="note-save px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold">حفظ</button>
+          </div>
+        </div>
+      `;
+      h.insertAdjacentElement('afterend', box);
+      renderInlineNotes(h.id, box.querySelector('.notes-list'));
+
+      const form = box.querySelector('.note-form');
+      btn.onclick = () => {
+        form.classList.toggle('hidden');
+        if (!form.classList.contains('hidden')) form.querySelector('.note-text').focus();
+      };
+      box.querySelector('.note-save').onclick = () => {
+        const txt = form.querySelector('.note-text').value.trim();
+        if (!txt) return;
+        const author = form.querySelector('.note-author').value.trim() || 'عميل / مطور';
+        if (!reviewNotes[h.id]) reviewNotes[h.id] = [];
+        reviewNotes[h.id].push({
+          section: titleText,
+          author,
+          text: txt,
+          time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+        });
+        form.querySelector('.note-text').value = '';
+        form.classList.add('hidden');
+        saveReviewStore();
+        renderInlineNotes(h.id, box.querySelector('.notes-list'));
+      };
+    });
+
+    function formatNotesText() {
+      const entries = Object.entries(reviewNotes);
+      if (entries.length === 0) return '';
+      let out = 'ملاحظات مراجعة BRD منصة مسكن (Maskan):\n\n';
+      entries.forEach(([id, arr]) => {
+        const secTitle = arr[0]?.section || id;
+        out += `📌 ${secTitle}:\n`;
+        arr.forEach((n, i) => { out += `  ${i+1}. [${n.author}] ${n.text}\n`; });
+        out += '\n';
+      });
+      return out;
+    }
+
+    function renderDrawer() {
+      const listEl = document.getElementById('reviewDrawerList');
+      const entries = Object.entries(reviewNotes);
+      if (entries.length === 0) {
+        listEl.innerHTML = '<div class="text-center text-slate-400 text-sm py-10">لا توجد ملاحظات مسجلة بعد.<br>اضغط على «💬 أضف ملاحظة» بجانب أي بند لإضافة تعليقك.</div>';
+        return;
+      }
+      listEl.innerHTML = '';
+      entries.forEach(([secId, arr]) => {
+        arr.forEach((n, idx) => {
+          const div = document.createElement('div');
+          div.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs';
+          div.innerHTML = `
+            <div class="flex items-center justify-between mb-1">
+              <a href="#${secId}" onclick="toggleReviewDrawer()" class="font-bold text-blue-700 hover:underline">${n.section}</a>
+              <button onclick="deleteNote('${secId}', ${idx})" class="text-red-500 font-bold">حذف</button>
+            </div>
+            <div class="text-[11px] text-slate-500 mb-1">${n.author} • ${n.time}</div>
+            <p class="text-slate-800 leading-relaxed">${n.text}</p>
+          `;
+          listEl.appendChild(div);
+        });
+      });
+    }
+
+    window.toggleReviewDrawer = function() {
+      renderDrawer();
+      document.getElementById('reviewDrawer').classList.toggle('hidden');
+    };
+    window.sendNotesWhatsApp = function() {
+      const txt = formatNotesText();
+      if (!txt) { alert('لا توجد ملاحظات لإرسالها بعد.'); return; }
+      window.open('https://wa.me/201275566392?text=' + encodeURIComponent(txt), '_blank');
+    };
+    window.copyNotesSummary = function() {
+      const txt = formatNotesText();
+      if (!txt) { alert('لا توجد ملاحظات لنسخها بعد.'); return; }
+      navigator.clipboard.writeText(txt).then(() => alert('تم نسخ ملخص الملاحظات بنجاح!'));
+    };
+    window.clearAllNotes = function() {
+      if (!confirm('هل تريد مسح جميع ملاحظات المراجعة؟')) return;
+      reviewNotes = {};
+      saveReviewStore();
+      headings.forEach(h => {
+        const box = document.getElementById('notes-box-' + h.id);
+        if (box) renderInlineNotes(h.id, box.querySelector('.notes-list'));
+      });
+      renderDrawer();
+    };
+
+    renderReviewBadge();
+  </script>
+</body>
+</html>
