@@ -1163,6 +1163,13 @@
           </div>
         </section>
 
+      <!-- 7. Global Live Team Discussion (GitHub Discussions / Giscus) -->
+      <h2 id="sec-7" class="sec-h1" data-toc="1">7. المناقشات والمراجعات الحية للفريق (GitHub Discussions)</h2>
+      <p class="text-sm text-slate-600 mb-4">
+        يمكنك إضافة تعليقاتك وملاحظاتك على أي بند بالضغط على زر <strong>«💬 مناقشة البند»</strong> بجانبه، أو المشاركة في المناقشة العامة للوثيقة أدناه (تُحفظ تلقائياً وتظهر لجميع أعضاء الفريق عبر <a href="https://github.com/Mohamed-Husien/maskan-brd/discussions" target="_blank" class="text-blue-700 font-bold underline">GitHub Discussions</a>).
+      </p>
+      <div id="globalGiscusMount" class="mt-4 p-4 rounded-xl border border-slate-200 bg-slate-50/60"></div>
+
       <!-- Footer -->
       <footer class="mt-12 pt-6 border-t-2 border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
         <div>
@@ -1188,34 +1195,27 @@
     </div>
   </div>
 
-  <!-- Floating Review Comments Button -->
-  <button id="reviewFab" onclick="toggleReviewDrawer()"
+  <!-- Floating Live Discussions Button -->
+  <button id="reviewFab" onclick="openSectionDiscussion('Maskan BRD V1.0 — مناقشة عامة', 'المناقشة العامة للوثيقة')"
           class="fixed bottom-5 left-5 z-40 flex items-center gap-2 px-4 py-2.5 rounded-full bg-slate-900 hover:bg-blue-900 text-white text-xs font-bold shadow-lg border border-slate-700 transition">
-    <span>💬 ملاحظات المراجعة</span>
-    <span id="reviewCountBadge" class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[11px]">0</span>
+    <span>💬 مناقشات الفريق (GitHub)</span>
   </button>
 
-  <!-- Review Comments Summary Drawer -->
-  <div id="reviewDrawer" class="fixed inset-0 z-50 hidden">
-    <div class="absolute inset-0 bg-slate-900/50" onclick="toggleReviewDrawer()"></div>
-    <div class="absolute top-0 left-0 bottom-0 w-full max-w-md bg-white p-5 shadow-2xl flex flex-col">
-      <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
-        <div>
-          <h3 class="font-extrabold text-slate-900 text-base">ملاحظات وتعليقات المراجعة</h3>
-          <p class="text-[11px] text-slate-500">تُحفظ تلقائياً ويمكنك إرسالها بضغطة زر عبر واتساب أو نسخها</p>
+  <!-- Live Giscus Discussion Drawer -->
+  <div id="giscusDrawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-900/55 backdrop-blur-xs" onclick="closeGiscusDrawer()"></div>
+    <div class="absolute top-0 left-0 bottom-0 w-full max-w-xl bg-white p-5 shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200 gap-2">
+        <div class="min-w-0">
+          <div class="text-[11px] font-bold text-blue-700">مناقشة حية عبر GitHub Discussions</div>
+          <h3 id="giscusDrawerTitle" class="font-extrabold text-slate-900 text-sm truncate"></h3>
         </div>
-        <button onclick="toggleReviewDrawer()" class="px-2.5 py-1 text-xs font-bold bg-slate-100 rounded-lg">إغلاق ✕</button>
-      </div>
-      <div id="reviewDrawerList" class="flex-1 overflow-y-auto space-y-3 pl-1"></div>
-      <div class="pt-3 mt-3 border-t border-slate-200 space-y-2">
-        <button onclick="sendNotesWhatsApp()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
-          إرسال كل الملاحظات عبر واتساب (<bdi dir="ltr" class="bidi-isolate">+20 127 556 6392</bdi>)
-        </button>
-        <div class="flex gap-2">
-          <button onclick="copyNotesSummary()" class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">نسخ الملخص</button>
-          <button onclick="clearAllNotes()" class="py-2 px-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition">مسح الكل</button>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="https://github.com/Mohamed-Husien/maskan-brd/discussions" target="_blank" class="px-2.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">كل المناقشات ↗</a>
+          <button onclick="closeGiscusDrawer()" class="px-2.5 py-1 text-xs font-bold bg-slate-900 text-white rounded-lg">إغلاق ✕</button>
         </div>
       </div>
+      <div id="giscusDrawerMount" class="flex-1 overflow-y-auto pr-1"></div>
     </div>
   </div>
 
@@ -1310,167 +1310,58 @@
       if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'i')) e.preventDefault();
     });
 
-    // ================= Interactive Section Comments =================
-    const STORAGE_KEY = 'maskan_brd_review_notes_v1';
-    let reviewNotes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    // ================= Live GitHub Discussions (Giscus) =================
+    const GISCUS_CONFIG = {
+      repo: 'Mohamed-Husien/maskan-brd',
+      repoId: 'R_kgDOWO0jQQ',
+      category: 'General',
+      categoryId: 'DIC_kwDOWO0jQc4DNLMg',
+    };
 
-    function saveReviewStore() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(reviewNotes));
-      renderReviewBadge();
-    }
-
-    function renderReviewBadge() {
-      const total = Object.values(reviewNotes).reduce((acc, arr) => acc + arr.length, 0);
-      document.getElementById('reviewCountBadge').textContent = total;
-      headings.forEach(h => {
-        const btn = h.querySelector('.cmt-btn');
-        if (!btn) return;
-        const cnt = (reviewNotes[h.id] || []).length;
-        btn.textContent = cnt > 0 ? `💬 ملاحظات (${cnt})` : '💬 أضف ملاحظة';
-        btn.classList.toggle('has-notes', cnt > 0);
-      });
-    }
-
-    function renderInlineNotes(secId, container) {
-      const list = reviewNotes[secId] || [];
+    function mountGiscus(container, term) {
       container.innerHTML = '';
-      if (list.length === 0) return;
-      list.forEach((n, idx) => {
-        const card = document.createElement('div');
-        card.className = 'p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs flex items-start justify-between gap-2';
-        card.innerHTML = `
-          <div>
-            <span class="font-bold text-amber-900">${n.author || 'مراجع'}</span>
-            <span class="text-[10px] text-amber-700 mr-1.5">${n.time}</span>
-            <p class="text-slate-800 mt-0.5 leading-relaxed">${n.text}</p>
-          </div>
-          <button onclick="deleteNote('${secId}', ${idx})" class="text-red-500 hover:text-red-700 font-bold px-1">✕</button>
-        `;
-        container.appendChild(card);
-      });
+      const s = document.createElement('script');
+      s.src = 'https://giscus.app/client.js';
+      s.setAttribute('data-repo', GISCUS_CONFIG.repo);
+      s.setAttribute('data-repo-id', GISCUS_CONFIG.repoId);
+      s.setAttribute('data-category', GISCUS_CONFIG.category);
+      s.setAttribute('data-category-id', GISCUS_CONFIG.categoryId);
+      s.setAttribute('data-mapping', 'specific');
+      s.setAttribute('data-term', term);
+      s.setAttribute('data-strict', '0');
+      s.setAttribute('data-reactions-enabled', '1');
+      s.setAttribute('data-emit-metadata', '0');
+      s.setAttribute('data-input-position', 'top');
+      s.setAttribute('data-theme', 'light');
+      s.setAttribute('data-lang', 'ar');
+      s.setAttribute('crossorigin', 'anonymous');
+      s.async = true;
+      container.appendChild(s);
     }
 
-    window.deleteNote = function(secId, idx) {
-      if (!reviewNotes[secId]) return;
-      reviewNotes[secId].splice(idx, 1);
-      if (reviewNotes[secId].length === 0) delete reviewNotes[secId];
-      saveReviewStore();
-      const box = document.getElementById('notes-box-' + secId);
-      if (box) renderInlineNotes(secId, box.querySelector('.notes-list'));
-      renderDrawer();
+    window.openSectionDiscussion = function(term, title) {
+      document.getElementById('giscusDrawerTitle').textContent = title;
+      document.getElementById('giscusDrawer').classList.remove('hidden');
+      mountGiscus(document.getElementById('giscusDrawerMount'), term);
+    };
+
+    window.closeGiscusDrawer = function() {
+      document.getElementById('giscusDrawer').classList.add('hidden');
     };
 
     headings.forEach(h => {
+      if (h.id === 'sec-7') return;
       const titleText = h.textContent.trim();
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'cmt-btn';
-      btn.textContent = '💬 أضف ملاحظة';
+      btn.textContent = '💬 مناقشة البند';
+      btn.onclick = () => openSectionDiscussion(titleText, titleText);
       h.appendChild(btn);
-
-      const box = document.createElement('div');
-      box.id = 'notes-box-' + h.id;
-      box.className = 'mb-3 space-y-2';
-      box.innerHTML = `
-        <div class="notes-list space-y-1.5"></div>
-        <div class="note-form hidden p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2 allow-select">
-          <div class="flex gap-2">
-            <input type="text" placeholder="اسمك (اختياري)" class="note-author w-40 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:border-blue-500">
-            <input type="text" placeholder="اكتب ملاحظتك أو سؤالك على (${titleText})..." class="note-text flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:border-blue-500">
-            <button type="button" class="note-save px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold">حفظ</button>
-          </div>
-        </div>
-      `;
-      h.insertAdjacentElement('afterend', box);
-      renderInlineNotes(h.id, box.querySelector('.notes-list'));
-
-      const form = box.querySelector('.note-form');
-      btn.onclick = () => {
-        form.classList.toggle('hidden');
-        if (!form.classList.contains('hidden')) form.querySelector('.note-text').focus();
-      };
-      box.querySelector('.note-save').onclick = () => {
-        const txt = form.querySelector('.note-text').value.trim();
-        if (!txt) return;
-        const author = form.querySelector('.note-author').value.trim() || 'عميل / مطور';
-        if (!reviewNotes[h.id]) reviewNotes[h.id] = [];
-        reviewNotes[h.id].push({
-          section: titleText,
-          author,
-          text: txt,
-          time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
-        });
-        form.querySelector('.note-text').value = '';
-        form.classList.add('hidden');
-        saveReviewStore();
-        renderInlineNotes(h.id, box.querySelector('.notes-list'));
-      };
     });
 
-    function formatNotesText() {
-      const entries = Object.entries(reviewNotes);
-      if (entries.length === 0) return '';
-      let out = 'ملاحظات مراجعة BRD منصة مسكن (Maskan):\n\n';
-      entries.forEach(([id, arr]) => {
-        const secTitle = arr[0]?.section || id;
-        out += `📌 ${secTitle}:\n`;
-        arr.forEach((n, i) => { out += `  ${i+1}. [${n.author}] ${n.text}\n`; });
-        out += '\n';
-      });
-      return out;
-    }
-
-    function renderDrawer() {
-      const listEl = document.getElementById('reviewDrawerList');
-      const entries = Object.entries(reviewNotes);
-      if (entries.length === 0) {
-        listEl.innerHTML = '<div class="text-center text-slate-400 text-sm py-10">لا توجد ملاحظات مسجلة بعد.<br>اضغط على «💬 أضف ملاحظة» بجانب أي بند لإضافة تعليقك.</div>';
-        return;
-      }
-      listEl.innerHTML = '';
-      entries.forEach(([secId, arr]) => {
-        arr.forEach((n, idx) => {
-          const div = document.createElement('div');
-          div.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs';
-          div.innerHTML = `
-            <div class="flex items-center justify-between mb-1">
-              <a href="#${secId}" onclick="toggleReviewDrawer()" class="font-bold text-blue-700 hover:underline">${n.section}</a>
-              <button onclick="deleteNote('${secId}', ${idx})" class="text-red-500 font-bold">حذف</button>
-            </div>
-            <div class="text-[11px] text-slate-500 mb-1">${n.author} • ${n.time}</div>
-            <p class="text-slate-800 leading-relaxed">${n.text}</p>
-          `;
-          listEl.appendChild(div);
-        });
-      });
-    }
-
-    window.toggleReviewDrawer = function() {
-      renderDrawer();
-      document.getElementById('reviewDrawer').classList.toggle('hidden');
-    };
-    window.sendNotesWhatsApp = function() {
-      const txt = formatNotesText();
-      if (!txt) { alert('لا توجد ملاحظات لإرسالها بعد.'); return; }
-      window.open('https://wa.me/201275566392?text=' + encodeURIComponent(txt), '_blank');
-    };
-    window.copyNotesSummary = function() {
-      const txt = formatNotesText();
-      if (!txt) { alert('لا توجد ملاحظات لنسخها بعد.'); return; }
-      navigator.clipboard.writeText(txt).then(() => alert('تم نسخ ملخص الملاحظات بنجاح!'));
-    };
-    window.clearAllNotes = function() {
-      if (!confirm('هل تريد مسح جميع ملاحظات المراجعة؟')) return;
-      reviewNotes = {};
-      saveReviewStore();
-      headings.forEach(h => {
-        const box = document.getElementById('notes-box-' + h.id);
-        if (box) renderInlineNotes(h.id, box.querySelector('.notes-list'));
-      });
-      renderDrawer();
-    };
-
-    renderReviewBadge();
+    // Mount global discussion at bottom
+    mountGiscus(document.getElementById('globalGiscusMount'), 'Maskan BRD V1.0 — مناقشة عامة');
   </script>
 </body>
 </html>
